@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>컴플라이언스 컨트롤타워 — 소개 &amp; 데모</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+@keyframes cue{0%{transform:translateY(0);opacity:1;} 70%{transform:translateY(14px);opacity:0;} 100%{opacity:0;}}@keyframes spin{to{transform:rotate(360deg);}}@keyframes ping{0%,4%{transform:scale(.6);opacity:.9;} 22%{transform:scale(2.1);opacity:0;} 100%{opacity:0;}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,68,82,.4);}50%{box-shadow:0 0 0 8px rgba(240,68,82,0);}}@keyframes vfade{from{opacity:0; transform:translateY(8px);} to{opacity:1;}}@keyframes pop{from{opacity:0; transform:translateY(8px) scale(.98);} to{opacity:1;}}@keyframes bl{0%,80%,100%{opacity:.25;}40%{opacity:1;}}
+#app{display:none;}
+body.inapp #intro{display:none;}
+body.inapp #app{display:block; animation:vfade .35s;}
+body.inapp{background:#f2f4f6;}
+#intro .navcta{font:inherit; font-size:13px; font-weight:800; color:#fff; background:#3182f6; border:none; border-radius:10px; padding:8px 14px; cursor:pointer; white-space:nowrap; margin-left:6px;}
+#intro .navcta:hover{background:#1b64da;}
+#intro .cta2{font:inherit; font-size:14.5px; font-weight:800; color:#1b64da; background:#e8f3ff; border:none; border-radius:13px; padding:12px 20px; cursor:pointer; transition:transform .15s, background .15s;}
+#intro .cta2:hover{background:#d8e9fe; transform:translateY(-1px);}
+#intro .ctabig{font:inherit; font-size:17px; font-weight:800; color:#fff; background:#3182f6; border:none; border-radius:16px; padding:17px 34px; cursor:pointer; box-shadow:0 10px 28px rgba(49,130,246,.35); transition:transform .15s, background .15s;}
+#intro .ctabig:hover{background:#1b64da; transform:translateY(-2px);}
+#intro{
+
+  & {
+    --bg:#ffffff; --bg2:#f9fafb; --bg3:#f2f4f6; --ink:#191f28; --sub:#4e5968; --muted:#8b95a1;
+    --line:#e5e8eb; --blue:#3182f6; --blue-deep:#1b64da; --blue-bg:#e8f3ff;
+    --red:#f04452; --red-bg:#fdedee; --orange:#fe9800; --orange-bg:#fff3e0;
+    --green:#00a05e; --green-bg:#e6f6ee;
+    --s1:#3182f6; --s2:#fe9800; --s3:#12b5a5; --s4:#f7c60a; --s5:#e576a8;
+    --h1:#e8f3ff; --h2:#b9d9fd; --h3:#84bbfa; --h4:#3182f6; --h5:#1b64da; --h6:#0f4ba8;
+  }
+
+
+  & {font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6; font-size:16px;
+    -webkit-font-smoothing:antialiased; overflow-x:clip;}
+  section{padding:110px 24px;}
+  .inner{max-width:1040px; margin:0 auto;}
+  .eyebrow{display:inline-block; font-size:14px; font-weight:800; color:var(--blue); background:var(--blue-bg); padding:6px 14px; border-radius:20px; margin-bottom:18px;}
+  .eyebrow.red{color:var(--red); background:var(--red-bg);}
+  .eyebrow.green{color:var(--green); background:var(--green-bg);}
+  h2.head{font-size:clamp(26px,4vw,38px); font-weight:800; letter-spacing:-.02em; line-height:1.3;}
+  p.lead{font-size:clamp(15px,2vw,18px); color:var(--sub); margin-top:14px; max-width:640px;}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:24px; padding:28px;}
+  .soft{box-shadow:0 6px 24px rgba(25,31,40,.06);}
+
+  /* reveal on scroll */
+  .rv{opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);}
+  .rv.show{opacity:1; transform:none;}
+
+  /* ── top nav ── */
+  nav{position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(255,255,255,.82); backdrop-filter:blur(14px); border-bottom:1px solid rgba(229,232,235,.7);}
+  nav .bar{max-width:1040px; margin:0 auto; display:flex; align-items:center; gap:20px; padding:14px 24px;}
+  nav .logo{display:flex; align-items:center; gap:9px; font-weight:800; font-size:16px; white-space:nowrap;}
+  nav .logo .ic{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+  nav .links{display:flex; gap:2px; margin-left:auto; overflow-x:auto;}
+  nav .links a{font-size:13.5px; font-weight:600; color:var(--sub); text-decoration:none; padding:7px 12px; border-radius:9px; white-space:nowrap;}
+  nav .links a:hover{background:var(--bg3); color:var(--ink);}
+  #navprog{position:absolute; bottom:-1px; left:0; height:2px; background:var(--blue); width:0%;}
+
+  /* ── hero ── */
+  .hero{min-height:92vh; display:flex; align-items:center; text-align:center; padding-top:140px; background:linear-gradient(180deg,#ffffff 0%, #f7faff 100%);}
+  .hero .inner{max-width:820px;}
+  .hero h1{font-size:clamp(34px,6vw,60px); font-weight:800; letter-spacing:-.03em; line-height:1.22;}
+  .hero h1 .b{color:var(--blue);}
+  .hero p{font-size:clamp(16px,2.2vw,20px); color:var(--sub); margin-top:22px;}
+  .hero .badges{display:flex; gap:8px; justify-content:center; margin-top:30px; flex-wrap:wrap;}
+  .hero .bd{font-size:13px; font-weight:700; padding:8px 16px; border-radius:22px; background:#fff; border:1px solid var(--line); color:var(--sub);}
+  .scrollcue{margin:60px auto 0; width:26px; height:42px; border:2px solid #c8cdd3; border-radius:14px; position:relative;}
+  .scrollcue::after{content:""; position:absolute; top:8px; left:50%; width:4px; height:8px; margin-left:-2px; border-radius:2px; background:var(--blue); animation:cue 1.6s infinite;}
+  
+
+  /* ── 3-layer overview ── */
+  .l3grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px;}
+  .l3grid .card{transition:transform .3s, box-shadow .3s; cursor:pointer;}
+  .l3grid .card:hover{transform:translateY(-6px); box-shadow:0 14px 34px rgba(25,31,40,.10);}
+  .l3grid .emo{font-size:34px;}
+  .l3grid h3{font-size:19px; font-weight:800; margin:12px 0 6px;}
+  .l3grid p{font-size:14px; color:var(--sub);}
+  .l3grid .lyr{font-size:12px; font-weight:800; color:var(--blue); letter-spacing:.06em;}
+
+  /* ── navigator route ── */
+  #navsec{background:var(--bg2);}
+  .routewrap{display:grid; grid-template-columns:320px 1fr; gap:46px; margin-top:50px; align-items:start;}
+  .routemap{position:sticky; top:96px;}
+  .routemap .mapcard{background:#fff; border:1px solid var(--line); border-radius:24px; padding:26px 24px; box-shadow:0 6px 24px rgba(25,31,40,.06);}
+  .routemap .title{font-size:13px; font-weight:800; color:var(--muted); letter-spacing:.04em; margin-bottom:16px;}
+  .rsteps{position:relative; margin-left:6px;}
+  .rsteps::before{content:""; position:absolute; left:13px; top:14px; bottom:14px; width:3px; border-radius:2px; background:var(--line);}
+  .rsteps .prog{position:absolute; left:13px; top:14px; width:3px; border-radius:2px; background:var(--blue); height:0; transition:height .5s cubic-bezier(.2,.7,.3,1);}
+  .rstep{position:relative; display:flex; align-items:center; gap:14px; padding:11px 0; z-index:1;}
+  .rstep .dot{width:29px; height:29px; border-radius:50%; background:#fff; border:3px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:var(--muted); transition:all .35s; flex:none;}
+  .rstep.warn .dot{border-style:dashed;}
+  .rstep .lb{font-size:14.5px; font-weight:700; color:var(--muted); transition:color .35s;}
+  .rstep .sb{font-size:11.5px; color:var(--muted);}
+  .rstep.act .dot{border-color:var(--blue); background:var(--blue); color:#fff; transform:scale(1.15); box-shadow:0 0 0 6px rgba(49,130,246,.15);}
+  .rstep.act.warn .dot{border-color:var(--red); background:var(--red); box-shadow:0 0 0 6px rgba(240,68,82,.15);}
+  .rstep.done .dot{border-color:var(--blue); color:var(--blue); background:var(--blue-bg);}
+  .rstep.act .lb{color:var(--ink);}
+  .rstep.act.warn .lb{color:var(--red);}
+  .eta{margin-top:18px; padding-top:16px; border-top:1px solid var(--line); font-size:13px; color:var(--sub); display:flex; justify-content:space-between;}
+  .eta b{color:var(--blue);}
+  .stepcards{display:flex; flex-direction:column; gap:30vh; padding:8vh 0 20vh;}
+  .stepcard{background:#fff; border:1px solid var(--line); border-radius:24px; padding:30px; box-shadow:0 6px 24px rgba(25,31,40,.06);}
+  .stepcard .no{font-size:13px; font-weight:800; color:var(--blue);}
+  .stepcard.warn .no{color:var(--red);}
+  .stepcard h4{font-size:22px; font-weight:800; margin:6px 0 10px; letter-spacing:-.01em;}
+  .stepcard p{font-size:15px; color:var(--sub);}
+  .bubble{background:var(--blue); color:#fff; padding:14px 18px; border-radius:18px 18px 4px 18px; font-size:15px; font-weight:600; margin:16px 0 0; display:inline-block;}
+  .aibox{background:var(--bg3); border-radius:16px; padding:16px 18px; margin-top:14px; font-size:14px; color:var(--sub);}
+  .aibox b{color:var(--ink);}
+  .sancard{border-left:4px solid var(--red); background:var(--red-bg); border-radius:0 14px 14px 0; padding:14px 18px; margin-top:16px; font-size:14px;}
+  .sancard b{color:var(--red);}
+  .mockbtns{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;}
+  .tbtn{font:inherit; font-size:14px; font-weight:700; padding:11px 18px; border-radius:12px; border:none; cursor:pointer; background:var(--bg3); color:var(--ink); transition:transform .15s;}
+  .tbtn:active{transform:scale(.97);}
+  .tbtn.pri{background:var(--blue); color:#fff;}
+  .tbtn.pri:hover{background:var(--blue-deep);}
+  .contact{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  .person{display:flex; align-items:center; gap:9px; background:var(--bg3); border-radius:12px; padding:9px 14px; font-size:13.5px;}
+  .person .av{width:30px;height:30px;border-radius:50%;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;font-size:14px;}
+
+  /* ── radar ── */
+  .radarwrap{display:grid; grid-template-columns:380px 1fr; gap:50px; align-items:center; margin-top:50px;}
+  .radarbox{position:relative; width:340px; height:340px; margin:0 auto;}
+  .radarbox .ring{position:absolute; border:1px solid #d7e5f8; border-radius:50%;}
+  .radarbox .r1{inset:0;} .radarbox .r2{inset:14.7%;} .radarbox .r3{inset:29.4%;} .radarbox .r4{inset:41%; background:#f2f7fe;}
+  .radarbox .cross{position:absolute; background:#e2edfb;}
+  .radarbox .cx{left:0; right:0; top:50%; height:1px;}
+  .radarbox .cy{top:0; bottom:0; left:50%; width:1px;}
+  .sweep{position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 0deg, rgba(49,130,246,.42), rgba(49,130,246,.10) 70deg, transparent 92deg); animation:spin 6s linear infinite; will-change:transform;}
+  
+  .blip{position:absolute; width:12px; height:12px; margin:-6px; border-radius:50%; background:var(--blue);}
+  .blip::after{content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--blue); opacity:0; animation:ping 6s infinite;}
+  .blip.alert{background:var(--red);}
+  .blip.alert::after{border-color:var(--red);}
+  .blip.warn2{background:var(--orange);}
+  .blip.warn2::after{border-color:var(--orange);}
+  
+  .radarcenter{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; z-index:2;}
+  .radarcenter .n{font-size:26px; font-weight:800; color:var(--blue-deep);}
+  .radarcenter .t{font-size:11px; color:var(--muted); font-weight:700;}
+  .detects{display:flex; flex-direction:column; gap:12px;}
+  .det{display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px 18px; box-shadow:0 4px 16px rgba(25,31,40,.05);}
+  .det .ic{width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:19px; flex:none;}
+  .det .ic.red{background:var(--red-bg);} .det .ic.or{background:var(--orange-bg);} .det .ic.bl{background:var(--blue-bg);}
+  .det h5{font-size:15px; font-weight:800;}
+  .det p{font-size:13px; color:var(--sub); margin-top:2px;}
+  .det .chip{margin-left:auto; flex:none; font-size:12px; font-weight:800; padding:5px 11px; border-radius:14px; align-self:center;}
+  .chip.red{background:var(--red-bg); color:var(--red);} .chip.or{background:var(--orange-bg); color:#b26a00;} .chip.bl{background:var(--blue-bg); color:var(--blue-deep);}
+
+  /* ── calendar tracker ── */
+  #duesec{background:var(--bg2);}
+  .duewrap{display:grid; grid-template-columns:1.15fr 1fr; gap:34px; margin-top:50px; align-items:start;}
+  .cal{background:#fff; border:1px solid var(--line); border-radius:24px; padding:26px; box-shadow:0 6px 24px rgba(25,31,40,.06);}
+  .cal .mon{font-size:18px; font-weight:800; margin-bottom:14px; display:flex; align-items:center; gap:10px;}
+  .cal .mon .today{font-size:12px; font-weight:700; color:var(--blue); background:var(--blue-bg); border-radius:12px; padding:3px 10px;}
+  .calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:5px;}
+  .calgrid .dw{font-size:11.5px; font-weight:700; color:var(--muted); text-align:center; padding:6px 0;}
+  .day{aspect-ratio:1/1; border-radius:12px; font-size:13px; font-weight:600; color:var(--sub); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; position:relative;}
+  .day.dim{color:#c9cdd2;}
+  .day.today{background:var(--ink); color:#fff; font-weight:800;}
+  .day .tag{font-size:8.5px; font-weight:800; line-height:1.15; text-align:center;}
+  .day.d-late{background:var(--red); color:#fff; animation:pulse 1.6s infinite;}
+  .day.d-soon{background:var(--red-bg); color:var(--red); box-shadow:inset 0 0 0 2px var(--red);}
+  .day.d-warn{background:var(--orange-bg); color:#b26a00; box-shadow:inset 0 0 0 2px var(--orange);}
+  .day.d-ok{background:var(--green-bg); color:var(--green);}
+  
+  .duelist{display:flex; flex-direction:column; gap:14px;}
+  .due2{background:#fff; border:1px solid var(--line); border-radius:18px; padding:17px 19px; box-shadow:0 4px 16px rgba(25,31,40,.05);}
+  .due2 .top{display:flex; align-items:center; gap:10px;}
+  .due2 .dd{font-size:15px; font-weight:800; min-width:48px;}
+  .due2 .dd.late{color:var(--red);} .due2 .dd.soon{color:var(--red);} .due2 .dd.warn{color:#b26a00;} .due2 .dd.ok{color:var(--green);}
+  .due2 .nm{font-size:14.5px; font-weight:700;}
+  .due2 .who{font-size:12px; color:var(--muted); margin-left:auto; white-space:nowrap;}
+  .gauge{height:8px; background:var(--bg3); border-radius:5px; margin-top:11px; overflow:hidden;}
+  .gauge i{display:block; height:100%; border-radius:5px; transition:width 1.2s cubic-bezier(.2,.7,.3,1); width:0;}
+  .g-late i{background:var(--red);} .g-soon i{background:var(--red);} .g-warn i{background:var(--orange);} .g-ok i{background:var(--green);}
+  .due2 .note{font-size:11.5px; color:var(--muted); margin-top:6px;}
+
+  /* ── health check ── */
+  .hcwrap{display:grid; grid-template-columns:300px 1fr 1fr; gap:30px; margin-top:50px; align-items:center;}
+  .donut{position:relative; width:230px; height:230px; margin:0 auto;}
+  .donut svg{transform:rotate(-90deg);}
+  .donut .val{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .donut .val b{font-size:44px; font-weight:800; letter-spacing:-.02em;}
+  .donut .val span{font-size:13px; color:var(--muted); font-weight:700;}
+  .hclist{display:flex; flex-direction:column; gap:10px;}
+  .hcitem{display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 16px; font-size:14px; font-weight:600;}
+  .hcitem .st{margin-left:auto; font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:5px;}
+  .st.ok{color:var(--green);} .st.at{color:#b26a00;} .st.bad{color:var(--red);}
+  .radarchart{background:#fff; border:1px solid var(--line); border-radius:24px; padding:22px; box-shadow:0 6px 24px rgba(25,31,40,.06);}
+  .radarchart .t{font-size:13.5px; font-weight:800; margin-bottom:4px;}
+  .radarchart .s{font-size:12px; color:var(--muted); margin-bottom:8px;}
+
+  /* ── dashboard ── */
+  #dashsec{background:#17171c; color:#fff;}
+  #dashsec .eyebrow{background:rgba(49,130,246,.18); color:#77aefc;}
+  #dashsec p.lead{color:#9aa2ad;}
+  .dcard{background:#212129; border:1px solid #30303a; border-radius:22px; padding:22px;}
+  .dcard .t{font-size:13.5px; font-weight:800; color:#c8ccd4;}
+  .dcard .s{font-size:11.5px; color:#7d838d; margin-top:2px;}
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:46px;}
+  .kpi .lb{font-size:12.5px; font-weight:700; color:#9aa2ad;}
+  .kpi .v{font-size:34px; font-weight:800; margin-top:4px; letter-spacing:-.02em;}
+  .kpi .v small{font-size:15px; color:#7d838d; font-weight:700;}
+  .kpi .f{font-size:12px; margin-top:3px; font-weight:700;}
+  .f.bad{color:#ff7b85;} .f.good{color:#4cd490;} .f.dim{color:#7d838d;}
+  .dgrid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;}
+  .heat2{width:100%; border-collapse:separate; border-spacing:3px; margin-top:10px;}
+  .heat2 th{font-size:10px; color:#7d838d; font-weight:700; padding:2px; text-align:center;}
+  .heat2 th.rh{text-align:right; padding-right:7px; white-space:nowrap;}
+  .heat2 td{text-align:center; font-size:12px; font-weight:800; padding:9px 2px; border-radius:7px; color:#fff;}
+  .legendrow{display:flex; gap:14px; margin-top:12px; flex-wrap:wrap;}
+  .lgd{display:flex; align-items:center; gap:6px; font-size:12px; color:#9aa2ad; font-weight:600;}
+  .lgd i{width:10px; height:10px; border-radius:3px; display:inline-block;}
+  .exeline{display:grid; grid-template-columns:150px 1fr 44px; gap:12px; align-items:center; font-size:13px; margin-top:12px;}
+  .exeline .nm{color:#c8ccd4; font-weight:700;} .exeline .nm span{display:block; font-size:10.5px; color:#7d838d; font-weight:600;}
+  .exeline .bar{height:12px; background:#2c2c35; border-radius:7px; overflow:hidden;}
+  .exeline .bar i{display:block; height:100%; border-radius:7px; background:var(--blue); width:0; transition:width 1.1s cubic-bezier(.2,.7,.3,1);}
+  .exeline.low .bar i{background:#f2917d;}
+  .exeline .pc{text-align:right; font-weight:800;}
+  .exeline.low .pc{color:#f2917d;}
+  .briefbar{display:flex; align-items:center; gap:16px; margin-top:14px; background:linear-gradient(120deg,#1c3f78,#173059); border:1px solid #2c5396; border-radius:22px; padding:22px 26px;}
+  .briefbar .tx b{font-size:16.5px;} .briefbar .tx p{font-size:13px; color:#9db8e2; margin-top:3px;}
+  .briefbar .tbtn{margin-left:auto; background:var(--blue); color:#fff; flex:none;}
+
+  /* ── flywheel ── */
+  .flysec{text-align:center;}
+  .flywrap{max-width:560px; margin:44px auto 0;}
+  .quote{font-size:clamp(19px,3vw,26px); font-weight:800; letter-spacing:-.01em; margin-top:40px; line-height:1.5;}
+  .quote .b{color:var(--blue);}
+
+  footer{padding:60px 24px 80px; text-align:center; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); line-height:1.8;}
+
+  /* modal */
+  .ovl{display:none; position:fixed; inset:0; background:rgba(25,31,40,.5); z-index:200; align-items:center; justify-content:center; padding:20px;}
+  .ovl.open{display:flex;}
+  .mdl{background:#fff; color:var(--ink); border-radius:24px; max-width:620px; width:100%; max-height:82vh; overflow:auto; padding:30px;}
+  .mdl h3{font-size:18px; font-weight:800;}
+  .mdl .ms{font-size:12.5px; color:var(--muted); margin:4px 0 16px;}
+  .mdl .doc{border:1px solid var(--line); border-radius:14px; padding:18px; font-size:13.5px; white-space:pre-wrap; background:var(--bg2);}
+  .mdl .row{display:flex; justify-content:flex-end; gap:8px; margin-top:16px;}
+
+  @media(max-width:900px){
+    .routewrap,.radarwrap,.duewrap{grid-template-columns:1fr;}
+    .hcwrap{grid-template-columns:1fr;}
+    .routemap{position:static;}
+    .l3grid,.kpis,.dgrid{grid-template-columns:1fr 1fr;}
+    .stepcards{gap:8vh;}
+  }
+
+}
+#app{
+
+  & {
+    --bg:#f2f4f6; --card:#ffffff; --ink:#191f28; --sub:#4e5968; --muted:#8b95a1; --line:#e5e8eb;
+    --blue:#3182f6; --blue-deep:#1b64da; --blue-bg:#e8f3ff;
+    --red:#f04452; --red-bg:#fdedee; --orange:#fe9800; --orange-bg:#fff3e0;
+    --green:#00a05e; --green-bg:#e6f6ee;
+    --s1:#3182f6; --s2:#fe9800; --s3:#12b5a5; --s4:#f7c60a; --s5:#e576a8;
+    --h1:#e8f3ff; --h2:#b9d9fd; --h3:#84bbfa; --h4:#3182f6; --h5:#1b64da; --h6:#0f4ba8;
+  }
+
+  & {font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;
+    background:var(--bg); color:var(--ink); font-size:14.5px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  button{font:inherit; cursor:pointer; border:none; background:none;}
+
+  /* ── app shell ── */
+  .top{position:fixed; top:0; left:0; right:0; height:56px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; padding:0 18px; z-index:60;}
+  .top .logo{display:flex; align-items:center; gap:9px; font-weight:800; font-size:15.5px;}
+  .top .logo .ic{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+  .top .tag{font-size:11px; font-weight:700; color:var(--muted); background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:3px 10px;}
+  .top .user{margin-left:auto; display:flex; align-items:center; gap:8px; font-size:13px; color:var(--sub); font-weight:600;}
+  .top .user .av{width:30px;height:30px;border-radius:50%;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .app{display:flex; padding-top:56px; min-height:100vh;}
+  aside{width:216px; flex:none; background:#fff; border-right:1px solid var(--line); padding:16px 10px; position:fixed; top:56px; bottom:0; overflow-y:auto;}
+  .mi{display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:11px 13px; border-radius:12px; font-size:14px; font-weight:600; color:var(--sub); margin-bottom:2px; transition:background .15s;}
+  .mi:hover{background:var(--bg);}
+  .mi.on{background:var(--blue-bg); color:var(--blue-deep); font-weight:800;}
+  .mi .em{font-size:17px; width:22px; text-align:center;}
+  .mi .bdg{margin-left:auto; font-size:10.5px; font-weight:800; background:var(--red); color:#fff; border-radius:9px; padding:1px 7px;}
+  aside .grp{font-size:10.5px; font-weight:800; color:#b0b8c1; letter-spacing:.06em; padding:14px 13px 6px;}
+  main{flex:1; margin-left:216px; padding:24px; max-width:1160px;}
+  .view{display:none; animation:vfade .3s;}
+  .view.on{display:block;}
+  
+  .vhead{margin-bottom:16px;}
+  .vhead h1{font-size:21px; font-weight:800; letter-spacing:-.01em;}
+  .vhead p{font-size:13px; color:var(--muted); margin-top:3px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px;}
+
+  /* ── chat (navigator) ── */
+  .chatwrap{display:flex; flex-direction:column; height:calc(100vh - 170px); min-height:520px;}
+  .chatlog{flex:1; overflow-y:auto; padding:6px 4px 18px; display:flex; flex-direction:column; gap:14px;}
+  .m-u{align-self:flex-end; max-width:78%; background:var(--blue); color:#fff; padding:11px 16px; border-radius:18px 18px 4px 18px; font-weight:600; font-size:14px; animation:pop .25s;}
+  .m-a{align-self:flex-start; max-width:92%; width:fit-content; animation:pop .3s;}
+  
+  .m-a .who{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--blue-deep); margin-bottom:6px;}
+  .m-a .who .av{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;}
+  .ablock{background:#fff; border:1px solid var(--line); border-radius:4px 18px 18px 18px; padding:15px 17px; font-size:14px; color:var(--ink);}
+  .ablock + .ablock, .ablock + .acard, .acard + .acard, .acard + .ablock{margin-top:8px; border-radius:14px;}
+  .acard{background:#fff; border:1px solid var(--line); border-radius:14px; padding:15px 17px;}
+  .acard .ttl{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.03em; margin-bottom:10px; display:flex; align-items:center; gap:6px;}
+  .typing{display:flex; gap:4px; padding:13px 16px; background:#fff; border:1px solid var(--line); border-radius:4px 18px 18px 18px; width:fit-content;}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#b0b8c1;animation:bl 1s infinite;}
+  .typing i:nth-child(2){animation-delay:.18s;} .typing i:nth-child(3){animation-delay:.36s;}
+  
+  /* stepper */
+  .stepper{display:flex; flex-direction:column; gap:0;}
+  .stp{display:flex; gap:12px; position:relative; padding-bottom:14px;}
+  .stp:last-child{padding-bottom:0;}
+  .stp::before{content:""; position:absolute; left:13px; top:28px; bottom:0; width:2px; background:var(--line);}
+  .stp:last-child::before{display:none;}
+  .stp .nd{width:27px; height:27px; flex:none; border-radius:50%; background:var(--blue-bg); color:var(--blue-deep); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; z-index:1;}
+  .stp.warn .nd{background:var(--red); color:#fff; box-shadow:0 0 0 4px rgba(240,68,82,.15);}
+  .stp b{font-size:13.5px;}
+  .stp .w{font-size:11.5px; color:var(--muted);}
+  .stp .warntag{display:inline-block; font-size:10.5px; font-weight:800; color:var(--red); background:var(--red-bg); border-radius:9px; padding:1px 8px; margin-left:6px;}
+  .sanc{border-left:3px solid var(--red); background:var(--red-bg); border-radius:0 12px 12px 0; padding:12px 15px; font-size:13px; margin-top:10px; cursor:pointer;}
+  .sanc b{color:var(--red);}
+  .sanc .more{font-size:11.5px; color:var(--muted); margin-top:4px;}
+  .sanc .detail{display:none; margin-top:10px; border-top:1px dashed #f0bcc0; padding-top:10px; color:var(--sub); font-size:12.5px;}
+  .sanc.open .detail{display:block;}
+  .refine{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+  .rbtn{font-size:13px; font-weight:700; color:var(--blue-deep); background:var(--blue-bg); border-radius:12px; padding:9px 15px; transition:transform .12s;}
+  .rbtn:hover{background:#d8e9fe;} .rbtn:active{transform:scale(.96);}
+  .rbtn:disabled{opacity:.4; cursor:default;}
+  .actrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .abtn{font-size:13px; font-weight:700; padding:10px 15px; border-radius:11px; background:var(--bg); color:var(--ink); transition:transform .12s;}
+  .abtn:active{transform:scale(.96);}
+  .abtn.pri{background:var(--blue); color:#fff;}
+  .abtn.pri:hover{background:var(--blue-deep);}
+  .src{font-size:11.5px; color:var(--muted); margin-top:10px;}
+  .src b{color:var(--sub);}
+  .ppl{display:flex; gap:8px; flex-wrap:wrap;}
+  .pp{display:flex; align-items:center; gap:8px; background:var(--bg); border-radius:11px; padding:8px 12px; font-size:12.5px; font-weight:600;}
+  .pp .av{width:26px;height:26px;border-radius:50%;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;}
+  /* input bar */
+  .inbar{margin-top:12px;}
+  .sugg{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:9px;}
+  .sg{font-size:12.5px; font-weight:600; color:var(--sub); background:#fff; border:1px solid var(--line); border-radius:15px; padding:7px 13px;}
+  .sg:hover{border-color:var(--blue); color:var(--blue-deep);}
+  .inputrow{display:flex; gap:9px; background:#fff; border:1.5px solid var(--line); border-radius:16px; padding:9px 9px 9px 18px; align-items:center; transition:border .2s, box-shadow .2s;}
+  .inputrow:focus-within{border-color:var(--blue); box-shadow:0 0 0 4px rgba(49,130,246,.12);}
+  .inputrow input{flex:1; border:none; outline:none; font:inherit; font-size:14.5px; background:none;}
+  .send{width:40px; height:40px; border-radius:12px; background:var(--blue); color:#fff; font-size:16px; flex:none; transition:transform .12s;}
+  .send:active{transform:scale(.93);} .send:hover{background:var(--blue-deep);}
+
+  /* ── radar view ── */
+  .rgrid{display:grid; grid-template-columns:360px 1fr; gap:18px; align-items:start;}
+  .radarbox{position:relative; width:300px; height:300px; margin:10px auto;}
+  .radarbox .ring{position:absolute; border:1px solid #d7e5f8; border-radius:50%;}
+  .r1{inset:0;} .r2{inset:15%;} .r3{inset:30%;} .r4{inset:41.5%; background:#f2f7fe;}
+  .cx{position:absolute; left:0; right:0; top:50%; height:1px; background:#e2edfb;}
+  .cy{position:absolute; top:0; bottom:0; left:50%; width:1px; background:#e2edfb;}
+  .sweep{position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 0deg, rgba(49,130,246,.4), rgba(49,130,246,.08) 70deg, transparent 90deg); animation:spin 6s linear infinite;}
+  
+  .blip{position:absolute; width:11px; height:11px; margin:-5.5px; border-radius:50%; background:var(--blue);}
+  .blip::after{content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--blue); opacity:0; animation:ping 6s infinite;}
+  .blip.al{background:var(--red);} .blip.al::after{border-color:var(--red);}
+  .blip.wa{background:var(--orange);} .blip.wa::after{border-color:var(--orange);}
+  
+  .rcenter{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center;}
+  .rcenter b{font-size:23px; color:var(--blue-deep);}
+  .rcenter span{display:block; font-size:10.5px; color:var(--muted); font-weight:700;}
+  .feed{display:flex; flex-direction:column; gap:10px;}
+  .fitem{background:#fff; border:1px solid var(--line); border-radius:15px; padding:14px 16px;}
+  .fitem .mt{display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;}
+  .pill{font-size:10.5px; font-weight:800; border-radius:10px; padding:2px 9px;}
+  .pill.sc{background:var(--red-bg); color:var(--red);} .pill.lw{background:var(--blue-bg); color:var(--blue-deep);} .pill.sp{background:var(--orange-bg); color:#b26a00;}
+  .fitem .dt{font-size:11px; color:var(--muted);}
+  .fitem h4{font-size:14px; font-weight:800;}
+  .fitem .ds{font-size:12.5px; color:var(--sub); margin-top:2px;}
+  .impact{display:none; margin-top:10px; border-top:1px dashed var(--line); padding-top:10px;}
+  .impact.open{display:block; animation:vfade .3s;}
+  .impact table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  .impact td{padding:5px 6px; border-bottom:1px solid #f4f5f7; vertical-align:top;}
+  .impact td:first-child{color:var(--muted); font-weight:700; width:88px; white-space:nowrap;}
+  .risk-hi{color:var(--red); font-weight:800;} .risk-md{color:#b26a00; font-weight:800;}
+
+  /* ── due view ── */
+  .dgrid2{display:grid; grid-template-columns:1.05fr 1fr; gap:18px; align-items:start;}
+  .mon{font-size:16px; font-weight:800; margin-bottom:12px; display:flex; gap:9px; align-items:center;}
+  .mon .td{font-size:11px; font-weight:700; color:var(--blue); background:var(--blue-bg); border-radius:10px; padding:2px 9px;}
+  .calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px;}
+  .dw{font-size:11px; font-weight:700; color:var(--muted); text-align:center; padding:4px 0;}
+  .day{aspect-ratio:1/1; border-radius:11px; font-size:12.5px; font-weight:600; color:var(--sub); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;}
+  .day.dim{color:#c9cdd2;}
+  .day.today{background:var(--ink); color:#fff; font-weight:800;}
+  .day .tg{font-size:8px; font-weight:800; line-height:1.1; text-align:center;}
+  .day.mark{cursor:pointer; transition:transform .12s;}
+  .day.mark:active{transform:scale(.94);}
+  .d-late{background:var(--red); color:#fff; animation:pulse 1.6s infinite;}
+  .d-soon{background:var(--red-bg); color:var(--red); box-shadow:inset 0 0 0 2px var(--red);}
+  .d-warn{background:var(--orange-bg); color:#b26a00; box-shadow:inset 0 0 0 2px var(--orange);}
+  .d-ok{background:var(--green-bg); color:var(--green);}
+  
+  .due2{background:#fff; border:1px solid var(--line); border-radius:15px; padding:14px 16px; margin-bottom:10px; cursor:pointer; transition:transform .12s;}
+  .due2:active{transform:scale(.98);}
+  .due2 .tp{display:flex; align-items:center; gap:9px;}
+  .due2 .dd{font-size:14px; font-weight:800; min-width:44px;}
+  .dd.late,.dd.soon{color:var(--red);} .dd.warn{color:#b26a00;} .dd.ok{color:var(--green);}
+  .due2 .nm{font-size:13.5px; font-weight:700;}
+  .due2 .who{font-size:11.5px; color:var(--muted); margin-left:auto; white-space:nowrap;}
+  .gauge{height:7px; background:var(--bg); border-radius:5px; margin-top:10px; overflow:hidden;}
+  .gauge i{display:block; height:100%; border-radius:5px;}
+  .g-late i{background:var(--red);} .g-soon i{background:var(--red);} .g-warn i{background:var(--orange);} .g-ok i{background:var(--green);}
+  .due2 .nt{font-size:11px; color:var(--muted); margin-top:5px;}
+
+  /* ── health check ── */
+  .hcstart .sugg{margin-top:12px;}
+  .hcprog{display:none; margin-top:16px;}
+  .hcprog.on{display:block;}
+  .pbar{height:8px; background:var(--bg); border-radius:5px; overflow:hidden;}
+  .pbar i{display:block; height:100%; width:0%; background:var(--blue); border-radius:5px; transition:width .5s;}
+  .hcstat{font-size:12.5px; color:var(--muted); margin-top:7px;}
+  .hcres{display:none; margin-top:18px;}
+  .hcres.on{display:grid; grid-template-columns:250px 1fr 1fr; gap:16px; animation:vfade .4s; align-items:start;}
+  .donut{position:relative; width:200px; height:200px; margin:0 auto;}
+  .donut svg{transform:rotate(-90deg);}
+  .donut .vl{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .donut .vl b{font-size:38px; font-weight:800;}
+  .donut .vl span{font-size:11.5px; color:var(--muted); font-weight:700;}
+  .hcitem{display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 14px; font-size:13px; font-weight:600; margin-bottom:8px;}
+  .hcitem .st{margin-left:auto; font-size:12px; font-weight:800;}
+  .st.ok{color:var(--green);} .st.at{color:#b26a00;}
+
+  /* ── dashboard ── */
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  .kpi .lb{font-size:12px; font-weight:700; color:var(--muted);}
+  .kpi .v{font-size:28px; font-weight:800; letter-spacing:-.02em; margin-top:2px;}
+  .kpi .v small{font-size:13px; color:var(--muted); font-weight:700;}
+  .kpi .f{font-size:11.5px; font-weight:700; margin-top:2px;}
+  .f.bad{color:var(--red);} .f.good{color:var(--green);} .f.dim{color:var(--muted);}
+  .dashgrid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;}
+  .ct{font-size:13px; font-weight:800;}
+  .cs{font-size:11px; color:var(--muted); margin-bottom:8px;}
+  .heat{width:100%; border-collapse:separate; border-spacing:2.5px;}
+  .heat th{font-size:10px; color:var(--muted); font-weight:700; padding:2px; text-align:center;}
+  .heat th.rh{text-align:right; padding-right:6px; white-space:nowrap;}
+  .heat td{text-align:center; font-size:11.5px; font-weight:800; padding:8px 2px; border-radius:6px;}
+  .exe{display:grid; grid-template-columns:132px 1fr 58px; gap:10px; align-items:center; font-size:12.5px; margin-top:10px;}
+  .exe .nm{font-weight:700;} .exe .nm span{display:block; font-size:10px; color:var(--muted); font-weight:600;}
+  .exe .bar{height:11px; background:var(--bg); border-radius:6px; overflow:hidden;}
+  .exe .bar i{display:block; height:100%; border-radius:6px; background:var(--blue);}
+  .exe.low .bar i{background:#f2917d;}
+  .exe .pc{text-align:right; font-weight:800;}
+  .exe.low .pc{color:#d96c00;}
+  .askrow{margin-top:12px;}
+  .asklog{display:flex; flex-direction:column; gap:12px; margin-bottom:10px;}
+  .lgd{display:flex; align-items:center; gap:5px; font-size:11px; color:var(--muted); font-weight:600;}
+  .lgd i{width:9px;height:9px;border-radius:3px;display:inline-block;}
+
+  /* modal */
+  .ovl{display:none; position:fixed; inset:0; background:rgba(25,31,40,.5); z-index:200; align-items:center; justify-content:center; padding:18px;}
+  .ovl.open{display:flex;}
+  .mdl{background:#fff; border-radius:20px; max-width:600px; width:100%; max-height:84vh; overflow:auto; padding:26px; animation:pop .25s;}
+  .mdl h3{font-size:17px; font-weight:800;}
+  .mdl .ms{font-size:12px; color:var(--muted); margin:3px 0 14px;}
+  .mdl .doc{border:1px solid var(--line); border-radius:13px; padding:16px; font-size:13px; white-space:pre-wrap; background:#fafbfc;}
+  .mdl .row{display:flex; justify-content:flex-end; gap:8px; margin-top:14px;}
+  .stamp{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; color:var(--blue-deep); background:var(--blue-bg); border-radius:10px; padding:3px 9px; margin-bottom:8px;}
+
+  .note{font-size:11px; color:var(--muted);}
+  @media(max-width:960px){
+    aside{display:none;} main{margin-left:0;}
+    .rgrid,.dgrid2,.dashgrid,.kpis{grid-template-columns:1fr;}
+    .hcres.on{grid-template-columns:1fr;}
+    .mtabs{display:flex !important;}
+  }
+  .mtabs{display:none; gap:6px; overflow-x:auto; margin-bottom:14px;}
+  .mtabs button{font-size:13px; font-weight:700; padding:8px 14px; border-radius:12px; background:#fff; border:1px solid var(--line); white-space:nowrap;}
+  .mtabs button.on{background:var(--blue); color:#fff; border-color:var(--blue);}
+
+}
+</style>
+</head>
+<body>
+<div id="intro">
+
+
+<nav>
+  <div class="bar">
+    <div class="logo"><span class="ic">CT</span>컴플라이언스 컨트롤타워</div>
+    <div class="links">
+      <a href="#oversec">개요</a><a href="#navsec">내비게이터</a><a href="#radarsec">레이더</a>
+      <a href="#duesec">기한 트래커</a><a href="#hcsec">헬스체크</a><a href="#dashsec">대시보드</a><a href="#flysec">플라이휠</a><button class="navcta" onclick="enterApp('nav')">체험하기 →</button>
+    </div>
+  </div>
+  <div id="navprog"></div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="inner">
+    <h1 class="rv">내부통제, 이제<br><span class="b">묻기 전에 먼저</span> 움직입니다</h1>
+    <p class="rv" style="transition-delay:.12s">물어보면 안내하고 · 묻기 전에 감시하며 · 결정의 순간에 보여주는<br>3-Layer AI 내부통제 관제탑</p>
+    <div class="badges rv" style="transition-delay:.24s">
+      <span class="bd">🧭 내비게이터</span><span class="bd">📡 레이더</span><span class="bd">📊 임원 대시보드</span><span class="bd">가상 데이터 데모</span>
+    </div>
+    <div class="rv" style="transition-delay:.3s; margin-top:34px"><button class="ctabig" onclick="enterApp('nav')">🚀 데모 바로 체험하기</button></div>
+    <div class="scrollcue rv" style="transition-delay:.42s"></div>
+  </div>
+</section>
+
+<!-- ═══════ OVERVIEW ═══════ -->
+<section id="oversec">
+  <div class="inner" style="text-align:center">
+    <span class="eyebrow rv">3-LAYER</span>
+    <h2 class="head rv">리스크가 태어나는 세 지점,<br>세 개의 층으로 지킵니다</h2>
+    <div class="l3grid">
+      <div class="card rv" onclick="location.href='#navsec'"><div class="emo">🧭</div><div class="lyr">LAYER 1 · 사전 예방</div><h3>내비게이터</h3><p>신규 업무를 시작할 때, 목적지만 말하면 전체 경로와 주의 구간을 안내</p></div>
+      <div class="card rv" style="transition-delay:.1s" onclick="location.href='#radarsec'"><div class="emo">📡</div><div class="lyr">LAYER 2 · 상시 점검</div><h3>레이더 &amp; 트래커</h3><p>운영 중인 기존 업무를 상시 스캔 — 규정 개정·제재 동향·이행 기한을 감시</p></div>
+      <div class="card rv" style="transition-delay:.2s" onclick="location.href='#dashsec'"><div class="emo">📊</div><div class="lyr">LAYER 3 · 의사결정 지원</div><h3>임원 대시보드</h3><p>모든 시그널을 한 화면에 — 위원회·이사회 의사결정을 데이터로 지원</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ LAYER 1 : NAVIGATOR ═══════ -->
+<section id="navsec">
+  <div class="inner">
+    <span class="eyebrow rv">LAYER 1 · 내비게이터</span>
+    <h2 class="head rv">목적지만 말하면,<br>전체 경로가 그려집니다</h2>
+    <p class="lead rv">"특수관계인 펀드 관련 SPC 자금지원 거래"라고 묻는 순간, 필요한 절차 전체가 경로로 그려지고 — 사고가 잦은 구간에는 미리 경고가 켜집니다. 아래로 스크롤하며 경로를 따라가 보세요.</p><div class="rv" style="margin-top:16px"><button class="cta2" onclick="enterApp('nav')">🧭 내비게이터에 직접 물어보기 →</button></div>
+
+    <div class="routewrap">
+      <aside class="routemap">
+        <div class="mapcard">
+          <div class="title">🗺 전체 경로 · 대주주 신용공여</div>
+          <div class="rsteps" id="rsteps">
+            <div class="prog" id="rprog"></div>
+            <div class="rstep" data-i="0"><span class="dot">1</span><span><span class="lb">질문 입력</span><br><span class="sb">자연어로 목적지 설정</span></span></div>
+            <div class="rstep warn" data-i="1"><span class="dot">!</span><span><span class="lb">해당 여부 판단</span><br><span class="sb">⚠ 사고 다발 구간</span></span></div>
+            <div class="rstep" data-i="2"><span class="dot">2</span><span><span class="lb">이사회 사전 결의</span><br><span class="sb">이사회 사무국</span></span></div>
+            <div class="rstep" data-i="3"><span class="dot">3</span><span><span class="lb">수시 보고·공시</span><br><span class="sb">리스크관리팀</span></span></div>
+            <div class="rstep" data-i="4"><span class="dot">4</span><span><span class="lb">분기 보고·공시</span><br><span class="sb">기한 트래커 자동 등록</span></span></div>
+          </div>
+          <div class="eta"><span>남은 절차</span><b id="etaTxt">5개</b></div>
+        </div>
+      </aside>
+
+      <div class="stepcards">
+        <div class="stepcard" data-step="0">
+          <div class="no">STEP 1 · 출발</div>
+          <h4>자연어로 묻기만 하면 됩니다</h4>
+          <p>키워드도, 규정 이름도 몰라도 괜찮습니다. 하려는 업무를 그대로 말하면 AI가 의도를 파악합니다.</p>
+          <div class="bubble">"특수관계인이 운용하는 펀드 관련 SPC 자금지원 거래를 검토 중인데, 무엇을 챙겨야 하나요?"</div>
+          <div class="aibox">🤖 <b>경로를 계산했어요.</b> 이 거래는 SPC를 경유하더라도 실질이 대주주 지원이면 <b>'간접 대주주 신용공여'로 간주</b>될 수 있어요. 총 4개 절차가 필요합니다. <span style="color:var(--muted)">근거: 여전법 §50 · 대주주와의거래지침 §7</span></div>
+        </div>
+
+        <div class="stepcard warn" data-step="1">
+          <div class="no">⚠ 주의 구간 · 사고 다발 지점</div>
+          <h4>여기서 가장 많이 놓칩니다</h4>
+          <p>"SPC를 거치니까 직접 거래가 아니다"라는 판단이 가장 흔한 사고 지점입니다. 내비게이터는 이 구간에 진입하는 순간 실제 제재 사례로 경고합니다.</p>
+          <div class="sancard">🚨 <b>실제 제재 사례 — BNK캐피탈 (2023.10)</b><br>동일 유형(SPC 경유 NPL 매입자금 48.4억원)에서 이사회 결의·보고·공시 누락 → <b>과태료 2.18억원</b>, 임직원 8명 문책</div>
+        </div>
+
+        <div class="stepcard" data-step="2">
+          <div class="no">STEP 2 · 경유지</div>
+          <h4>이사회 사전 결의 — 초안까지 준비됩니다</h4>
+          <p>안내에서 끝나지 않습니다. 사내 품의 양식에 맞춘 이사회 부의 결재문서 초안과 협조 메일 초안을 즉시 생성합니다.</p>
+          <div class="mockbtns"><button class="tbtn pri" onclick="openM('m1')">📝 품의 초안 생성</button><button class="tbtn">✉️ 협조 메일 초안</button></div>
+        </div>
+
+        <div class="stepcard" data-step="3">
+          <div class="no">STEP 3 · 경유지</div>
+          <h4>금감원 수시 보고·공시 — 담당자와 바로 연결</h4>
+          <p>관계 부서와 담당자 연락처를 함께 안내해, 문의를 돌고 도는 시간을 없앱니다.</p>
+          <div class="contact">
+            <span class="person"><span class="av">👤</span>이사회 사무국 김○○ 과장 · 내선 1234</span>
+            <span class="person"><span class="av">👤</span>리스크관리팀 박○○ 대리 · 내선 5678</span>
+          </div>
+        </div>
+
+        <div class="stepcard" data-step="4">
+          <div class="no">STEP 4 · 도착 — 그리고 Layer 2로</div>
+          <h4>분기 보고·공시, 시스템이 기한을 기억합니다</h4>
+          <p>도착이 끝이 아닙니다. 분기마다 돌아오는 보고·공시 의무가 <b>기한 트래커에 자동 등록</b>되고, 이 업무는 담당 임원 책무(D-2 대주주거래 관리)에 매핑되어 대시보드에 반영됩니다. 한 번의 질문이 세 개의 층을 관통합니다.</p>
+          <div class="aibox">🛬 <b>경로 안내를 완료했어요.</b> BNK캐피탈이 놓쳤던 6개 분기의 보고·공시 — 이제 시스템이 먼저 알려드립니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ LAYER 2 : RADAR ═══════ -->
+<section id="radarsec">
+  <div class="inner">
+    <span class="eyebrow red rv">LAYER 2 · 규정·제재 레이더</span>
+    <h2 class="head rv">기존 업무 위를,<br>레이더가 쉬지 않고 돕니다</h2>
+    <p class="lead rv">관성 속에 굳어진 기존 업무는 스스로 점검 신호를 보내지 않습니다. 레이더가 규정 개정 · 감독 동향 · 타사 제재를 수집해, 영향받는 우리 업무를 자동으로 찾아 핑(ping)을 띄웁니다.</p><div class="rv" style="margin-top:16px"><button class="cta2" onclick="enterApp('radar')">📡 레이더 화면 열어보기 →</button></div>
+
+    <div class="radarwrap">
+      <div class="rv">
+        <div class="radarbox">
+          <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+          <div class="cross cx"></div><div class="cross cy"></div>
+          <div class="sweep"></div>
+          <!-- blips: polar coords -->
+          <span class="blip alert" style="left:76%; top:26%; animation-delay:.4s"></span>
+          <span class="blip warn2" style="left:24%; top:38%; animation-delay:3.4s"></span>
+          <span class="blip" style="left:64%; top:74%; animation-delay:1.9s"></span>
+          <span class="blip" style="left:34%; top:68%; animation-delay:2.8s"></span>
+          <span class="blip warn2" style="left:82%; top:56%; animation-delay:1.1s"></span>
+          <div class="radarcenter"><div class="n" id="scanN">247</div><div class="t">감시 중인 업무·의무</div></div>
+        </div>
+      </div>
+      <div class="detects">
+        <div class="det rv"><span class="ic red">🚨</span><div><h5>A캐피탈 대주주 신용공여 제재 감지 <span style="font-size:11px;color:var(--muted)">(가상 예시)</span></h5><p>당사 유사 거래 2건 영향 — SPC 경유 NPL 매입금융 재점검 권고</p></div><span class="chip red">영향 높음</span></div>
+        <div class="det rv" style="transition-delay:.1s"><span class="ic or">📜</span><div><h5>개인정보보호법 시행령 개정 예고 <span style="font-size:11px;color:var(--muted)">(가상 예시)</span></h5><p>제휴 마케팅 3건·동의서 양식 전체 영향 — 2026.4Q 내 개정 필요</p></div><span class="chip or">영향 중간</span></div>
+        <div class="det rv" style="transition-delay:.2s"><span class="ic bl">🔍</span><div><h5>금감원 여전사 약관 일제점검 예고 <span style="font-size:11px;color:var(--muted)">(가상 예시)</span></h5><p>상반기 개정 약관 4건 자체 점검 체크리스트 자동 생성</p></div><span class="chip bl">점검 착수</span></div>
+        <div class="det rv" style="transition-delay:.3s; border-style:dashed; box-shadow:none;"><span class="ic bl">⚡</span><div><h5>감지 → 영향 분석 → 담당부서 알림 → 처리 기록</h5><p>전 과정이 시스템에 남고, 결과는 임원 대시보드에 실시간 반영됩니다</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ LAYER 2 : DUE TRACKER ═══════ -->
+<section id="duesec">
+  <div class="inner">
+    <span class="eyebrow rv">LAYER 2 · 의무 기한 트래커</span>
+    <h2 class="head rv">데드라인이 다가올수록,<br>더 크게 보입니다</h2>
+    <p class="lead rv">보고·공시·등록 의무의 기한을 달력 위에서 추적합니다. 담당자가 바뀌어도, 잊어도 — 시스템은 기한을 잊지 않습니다.</p><div class="rv" style="margin-top:16px"><button class="cta2" onclick="enterApp('due')">⏰ 트래커에서 기한 눌러보기 →</button></div>
+
+    <div class="duewrap">
+      <div class="cal rv">
+        <div class="mon">2026년 9월 <span class="today">오늘 9.7</span></div>
+        <div class="calgrid" id="i_calgrid"></div>
+      </div>
+      <div class="duelist">
+        <div class="due2 rv"><div class="top"><span class="dd late">D+3</span><span class="nm">신용정보 집중기관 연체정보 등록</span><span class="who">여신관리</span></div>
+          <div class="gauge g-late"><i data-w="100%"></i></div><div class="note">⛔ 기한 경과 — 즉시 처리 필요 · 신용정보법 §18</div></div>
+        <div class="due2 rv" style="transition-delay:.08s"><div class="top"><span class="dd soon">D-3</span><span class="nm">오토리스 약관 개정 사후보고</span><span class="who">준법관리팀</span></div>
+          <div class="gauge g-soon"><i data-w="90%"></i></div><div class="note">🔺 임박 — 금감원 보고 · 여전법 §54-3</div></div>
+        <div class="due2 rv" style="transition-delay:.16s"><div class="top"><span class="dd warn">D-9</span><span class="nm">대주주 신용공여 분기 보고·공시</span><span class="who">리스크관리팀</span></div>
+          <div class="gauge g-warn"><i data-w="70%"></i></div><div class="note">⚠️ 주의 — 내비게이터에서 자동 등록된 의무 · 여전법 §50</div></div>
+        <div class="due2 rv" style="transition-delay:.24s"><div class="top"><span class="dd ok">D-21</span><span class="nm">개인정보 처리방침 정기 점검</span><span class="who">경영관리팀</span></div>
+          <div class="gauge g-ok"><i data-w="30%"></i></div><div class="note">✅ 정상 — 개인정보보호법 §30</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ LAYER 2 : HEALTH CHECK ═══════ -->
+<section id="hcsec">
+  <div class="inner">
+    <span class="eyebrow green rv">LAYER 2 · AI 헬스체크</span>
+    <h2 class="head rv">기존 업무도,<br>정기 건강검진이 필요합니다</h2>
+    <p class="lead rv">"2년째 잘 돌아가던" 제휴 프로모션을 검진대에 올렸습니다. 관성에 가려 보이지 않던 항목을 AI가 규정 기준으로 진단합니다.</p><div class="rv" style="margin-top:16px"><button class="cta2" onclick="enterApp('hc')">🩺 내 업무 검진해보기 →</button></div>
+
+    <div class="hcwrap">
+      <div class="rv">
+        <div class="donut">
+          <svg width="230" height="230" viewBox="0 0 230 230">
+            <circle cx="115" cy="115" r="96" fill="none" stroke="#f2f4f6" stroke-width="22"/>
+            <circle id="i_hcArc" cx="115" cy="115" r="96" fill="none" stroke="#3182f6" stroke-width="22" stroke-linecap="round"
+              stroke-dasharray="603" stroke-dashoffset="603"/>
+          </svg>
+          <div class="val"><b id="i_hcScore">0</b><span>컴플라이언스 점수</span></div>
+        </div>
+      </div>
+      <div class="hclist rv" style="transition-delay:.1s">
+        <div class="hcitem">🗂 제3자 제공 동의 유효기간 <span class="st at">⚠ 확인 필요</span></div>
+        <div class="hcitem">📄 위수탁 계약·수탁자 공시 현행화 <span class="st at">⚠ 갱신 지연</span></div>
+        <div class="hcitem">📢 광고 심의 재승인 <span class="st ok">✓ 양호</span></div>
+        <div class="hcitem">🗓 이벤트 개인정보 파기 주기 <span class="st ok">✓ 양호</span></div>
+        <div class="hcitem">🧾 제공내역 대장 기록 <span class="st ok">✓ 양호</span></div>
+      </div>
+      <div class="radarchart rv" style="transition-delay:.2s">
+        <div class="t">영역별 진단 결과</div>
+        <div class="s">방사형 차트 · 100점 만점</div>
+        <svg id="i_spider" width="100%" viewBox="0 0 260 240"></svg>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">참고: 카카오페이 과징금 <b style="color:var(--red)">59.68억원</b>(2025.1)도 '동의' 영역의 공백에서 시작됐습니다</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ LAYER 3 : DASHBOARD ═══════ -->
+<section id="dashsec">
+  <div class="inner">
+    <span class="eyebrow rv">LAYER 3 · 임원 대시보드</span>
+    <h2 class="head rv" style="color:#fff">모든 시그널이 모여,<br>결정의 화면이 됩니다</h2>
+    <p class="lead rv">현업의 질문, 레이더의 경보, 트래커의 기한, 헬스체크의 진단 — 흩어져 있던 리스크가 "의사결정의 최종 선장"인 경영진 앞에 하나의 관제 화면으로 나타납니다.</p><div class="rv" style="margin-top:16px"><button class="cta2" onclick="enterApp('dash')">📊 대시보드에 질문해보기 →</button></div>
+
+    <div class="kpis">
+      <div class="dcard kpi rv"><div class="lb">기한 임박 의무 (D-7)</div><div class="v"><span class="cnt" data-to="3">0</span><small> 건</small></div><div class="f bad">지연 1건 포함</div></div>
+      <div class="dcard kpi rv" style="transition-delay:.08s"><div class="lb">미이행 점검항목</div><div class="v"><span class="cnt" data-to="12">0</span><small> 건</small></div><div class="f good">▼ 전월 대비 5건 감소</div></div>
+      <div class="dcard kpi rv" style="transition-delay:.16s"><div class="lb">규정 개정 미반영</div><div class="v"><span class="cnt" data-to="2">0</span><small> 건</small></div><div class="f dim">개보법 시행령 · 감독규정</div></div>
+      <div class="dcard kpi rv" style="transition-delay:.24s"><div class="lb">이번 달 질의</div><div class="v"><span class="cnt" data-to="47">0</span><small> 건</small></div>
+        <svg width="110" height="26" viewBox="0 0 110 26"><polyline points="0,21 18,17 36,18 54,12 72,13 90,8 110,4" fill="none" stroke="#3182f6" stroke-width="2.5" stroke-linecap="round"/><circle cx="110" cy="4" r="3" fill="#3182f6"/></svg></div>
+    </div>
+
+    <div class="dgrid">
+      <div class="dcard rv"><div class="t">월별 리스크 시그널 추이</div><div class="s">영역형 · 최근 6개월 · 건</div><svg id="i_areaCh" width="100%" viewBox="0 0 440 190"></svg></div>
+      <div class="dcard rv" style="transition-delay:.1s"><div class="t">리스크 유형 구성</div><div class="s">도넛형 · 최근 90일 68건</div>
+        <div style="display:flex; align-items:center; gap:18px;">
+          <svg id="i_donutCh" width="150" height="150" viewBox="0 0 150 150"></svg>
+          <div id="i_donutLg" style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:#c8ccd4;"></div>
+        </div>
+      </div>
+      <div class="dcard rv"><div class="t">부서 × 리스크 시그널 히트맵</div><div class="s">최근 90일 · 질의 로그＋레이더＋트래커 자동 집계</div><table class="heat2" id="heat2"></table>
+        <div class="legendrow"><span class="lgd">적음 <i style="background:#27436b"></i><i style="background:#1b64da"></i><i style="background:#a9cbfb"></i> 많음</span><span class="lgd">🔁 시그널의 47%는 질의 로그에서 자동 생성</span></div></div>
+      <div class="dcard rv" style="transition-delay:.1s"><div class="t">임원별 책무 이행률</div><div class="s">가로 막대형 · 책무구조도 연동 (2027.7. 시행 대비)</div>
+        <div class="exeline"><span class="nm">대표이사<span>내부통제 총괄 A-1~4</span></span><div class="bar"><i data-w="92%"></i></div><span class="pc">92%</span></div>
+        <div class="exeline"><span class="nm">준법감시인<span>준법·내부통제 B-1~6</span></span><div class="bar"><i data-w="95%"></i></div><span class="pc">95%</span></div>
+        <div class="exeline"><span class="nm">리스크관리책임자<span>위험관리 C-1~3</span></span><div class="bar"><i data-w="88%"></i></div><span class="pc">88%</span></div>
+        <div class="exeline low"><span class="nm">여신총괄임원<span>여신·대주주거래 D-1~5</span></span><div class="bar"><i data-w="76%"></i></div><span class="pc">76% ⚠</span></div>
+      </div>
+    </div>
+
+    <div class="briefbar rv">
+      <div class="tx"><b>📄 경영위원회 브리핑, 한 번에 생성</b><p>외부 동향 + 사내 이행 현황 + 리스크 Top 3 + 의사결정 요청사항 — 근거 데이터 연결</p></div>
+      <button class="tbtn" onclick="openM('m2')">브리핑 생성</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FLYWHEEL ═══════ -->
+<section id="flysec" class="flysec">
+  <div class="inner">
+    <span class="eyebrow rv">데이터 플라이휠</span>
+    <h2 class="head rv">쓰면 쓸수록,<br>리스크 지도가 선명해집니다</h2>
+    <div class="flywrap rv">
+      <svg viewBox="0 0 560 470" width="100%">
+        <defs><marker id="arw" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3182f6"/></marker></defs>
+        <path d="M 208 108 A 175 175 0 0 1 428 208" fill="none" stroke="#3182f6" stroke-width="3" marker-end="url(#arw)" opacity=".85"/>
+        <path d="M 420 330 A 175 175 0 0 1 168 350" fill="none" stroke="#3182f6" stroke-width="3" marker-end="url(#arw)" opacity=".85"/>
+        <path d="M 110 290 A 175 175 0 0 1 150 132" fill="none" stroke="#3182f6" stroke-width="3" marker-end="url(#arw)" opacity=".85"/>
+        <g text-anchor="middle" font-family="inherit">
+          <circle cx="170" cy="95" r="62" fill="#e8f3ff"/><text x="170" y="88" font-size="26">🧭</text><text x="170" y="115" font-size="13.5" font-weight="700" fill="#191f28">현업의 질문</text>
+          <circle cx="452" cy="270" r="62" fill="#e8f3ff"/><text x="452" y="263" font-size="26">📡</text><text x="452" y="290" font-size="13.5" font-weight="700" fill="#191f28">시그널 축적</text>
+          <circle cx="150" cy="360" r="62" fill="#e8f3ff"/><text x="150" y="353" font-size="26">📊</text><text x="150" y="380" font-size="13.5" font-weight="700" fill="#191f28">더 정확한 관제</text>
+        </g>
+        <text x="285" y="245" text-anchor="middle" font-size="14" font-weight="800" fill="#3182f6">하나의 엔진 · 하나의 데이터</text>
+      </svg>
+    </div>
+    <div class="quote rv">"매일 조금씩 시간을 아껴 주고,<br>결정적 순간에 <span class="b">회사의 평판과 경영진</span>을 지킵니다."</div>
+    <div class="rv" style="margin-top:36px"><button class="ctabig" onclick="enterApp('nav')">지금 데모 체험하기 →</button></div>
+  </div>
+</section>
+
+<footer>
+  본 화면은 컴플라이언스 컨트롤타워 컨셉 시연용 데모입니다 · "가상 예시" 표기 데이터는 실제가 아닌 시나리오입니다<br>
+  BNK캐피탈(2023.10, 과태료 2.18억원) · 카카오페이(2025.1, 과징금 59.68억원)는 공개된 실제 제재 사례입니다 · UI 컨셉 데모 v2
+</footer>
+
+<!-- modals -->
+<div class="ovl" id="m1" onclick="if(event.target===this)closeM('m1')"><div class="mdl">
+  <h3>📝 품의서 초안 — 대주주 신용공여 이사회 부의</h3><div class="ms">✨ AI 생성 초안 · 사내 품의 양식 자동 적용 · 검토 후 사용</div>
+  <div class="doc"><b>품 의 서</b>
+
+제목: 대주주에 대한 신용공여(간접거래) 이사회 부의의 건
+
+1. 개요
+ - 당사 설립 SPC를 통한 제3자 NPL 매입자금 대출 거래로서, 자금의 실질
+   귀속을 고려할 때 여전법 §50의 대주주 신용공여(간접거래)에 해당될
+   소지가 있어 이사회 부의가 필요합니다.
+2. 부의 필요성
+ - 사전 이사회 결의, 금감원 수시 보고·공시, 분기별 보고·공시 의무 발생
+ - 유사 거래 절차 누락 제재 사례: BNK캐피탈(2023.10) 과태료 2.18억원
+3. 향후 일정(안)
+ - 이사회 부의 → 수시 보고·공시 → 분기 보고·공시(기한 트래커 자동 등록)
+
+붙임: 거래구조도 1부, 관련 규정 발췌 1부. 끝.</div>
+  <div class="row"><button class="tbtn" onclick="closeM('m1')">닫기</button><button class="tbtn pri" onclick="closeM('m1')">전자결재로 보내기 (데모)</button></div>
+</div></div>
+
+<div class="ovl" id="m2" onclick="if(event.target===this)closeM('m2')"><div class="mdl">
+  <h3>📄 경영위원회 컴플라이언스 브리핑</h3><div class="ms">✨ AI 생성 · 2026.9.7 기준 자동 집계 · 각 항목은 원천 데이터로 연결(실구현 시)</div>
+  <div class="doc"><b>1. 외부 규제 동향 (최근 30일)</b>
+ · A캐피탈 대주주 신용공여 제재(가상 예시) → 당사 유사거래 2건 점검 착수
+ · 개보법 시행령 개정 예고 → 동의서 양식 개정 필요 (2026.4Q)
+ · 금감원 여전사 약관 일제점검 예고 (9월)
+
+<b>2. 사내 이행 현황</b>
+ · 기한 관리: 임박 3건 중 지연 1건(신용정보 등록) — 금일 처리 예정
+ · 책무 이행률: 전사 평균 89% (여신총괄임원 76% — 점검 필요)
+ · 미이행 점검항목 12건 (전월 17건 → 5건 감소)
+
+<b>3. 리스크 Top 3 (시그널 집계 기준)</b>
+ ① 대주주·특수관계인 거래 ② 약관 사후보고 ③ 개인정보 제3자 제공
+
+<b>4. 의사결정 요청사항</b>
+ · SPC 경유 거래 2건 이사회 부의 여부 — 법률검토 결과 보고 (D-7)
+ · 동의서 양식 개정 T/F 구성 승인</div>
+  <div class="row"><button class="tbtn" onclick="closeM('m2')">닫기</button><button class="tbtn pri" onclick="closeM('m2')">PDF 내보내기 (데모)</button></div>
+</div></div>
+
+
+</div>
+<div id="app">
+
+
+<div class="top">
+  <div class="logo"><span class="ic">CT</span>컴플라이언스 컨트롤타워</div>
+  <span class="tag">PoC 데모 · 가상 데이터</span><button class="tag" style="cursor:pointer" onclick="exitApp()">← 서비스 소개</button>
+  <div class="user"><span class="av">👩‍💼</span>천현정 대리 · 준법관리팀</div>
+</div>
+
+<div class="app">
+<aside>
+  <div class="grp">현업 지원</div>
+  <button class="mi on" data-v="nav" onclick="go('nav')"><span class="em">🧭</span>내비게이터</button>
+  <button class="mi" data-v="hc" onclick="go('hc')"><span class="em">🩺</span>AI 헬스체크</button>
+  <div class="grp">상시 점검</div>
+  <button class="mi" data-v="radar" onclick="go('radar')"><span class="em">📡</span>규정·제재 레이더<span class="bdg">3</span></button>
+  <button class="mi" data-v="due" onclick="go('due')"><span class="em">⏰</span>의무 기한 트래커<span class="bdg">1</span></button>
+  <div class="grp">경영진</div>
+  <button class="mi" data-v="dash" onclick="go('dash')"><span class="em">📊</span>임원 대시보드</button>
+</aside>
+
+<main>
+  <div class="mtabs">
+    <button class="on" data-v="nav" onclick="go('nav')">🧭 내비게이터</button>
+    <button data-v="hc" onclick="go('hc')">🩺 헬스체크</button>
+    <button data-v="radar" onclick="go('radar')">📡 레이더</button>
+    <button data-v="due" onclick="go('due')">⏰ 트래커</button>
+    <button data-v="dash" onclick="go('dash')">📊 대시보드</button>
+  </div>
+
+  <!-- ═══ NAVIGATOR ═══ -->
+  <div class="view on" id="v-nav">
+    <div class="vhead"><h1>🧭 내비게이터</h1><p>준비 중인 업무를 자연어로 입력하세요. 사내 규정에 근거해 절차·리스크·초안까지 안내합니다.</p></div>
+    <div class="card chatwrap">
+      <div class="chatlog" id="clog">
+        <div class="m-a"><div class="who"><span class="av">CT</span>컨트롤타워 AI</div>
+          <div class="ablock">안녕하세요, 천현정 대리님 👋<br>준비 중인 업무를 말씀해 주시면 <b>필요한 절차 전체를 경로로</b> 안내해 드릴게요. 아래 예시를 눌러보거나 직접 입력해 보세요.</div>
+        </div>
+      </div>
+      <div class="inbar">
+        <div class="sugg">
+          <button class="sg" onclick="askNav('특수관계인이 운용하는 펀드 관련 SPC 자금지원 거래를 검토 중인데, 무엇을 챙겨야 하나요?')">특수관계인 SPC 자금지원 거래</button>
+          <button class="sg" onclick="askNav('제휴사와 경품 이벤트를 하려는데 고객 정보를 일부 활용합니다')">제휴 이벤트에 고객정보 활용</button>
+          <button class="sg" onclick="askNav('신규 오토리스 상품의 약관을 개정하려고 합니다')">약관 개정</button>
+        </div>
+        <div class="inputrow">
+          <input id="navIn" placeholder="예: 특수관계인 펀드 관련 SPC 자금지원 거래를 검토 중이에요" onkeydown="if(event.key==='Enter')askNav()">
+          <button class="send" onclick="askNav()">↑</button>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:8px">※ PoC 데모: 시나리오 기반 응답이며, 실제 시스템은 사내 규정 지식베이스(RAG)에서 검색·생성합니다. 근거 미확인 시 '확인 필요'로 회신합니다.</p>
+  </div>
+
+  <!-- ═══ HEALTH CHECK ═══ -->
+  <div class="view" id="v-hc">
+    <div class="vhead"><h1>🩺 AI 헬스체크</h1><p>이미 운영 중인 업무를 검진대에 올려보세요. 현재 규정 기준으로 빠진 것이 없는지 진단합니다.</p></div>
+    <div class="card hcstart">
+      <b style="font-size:15px">어떤 업무를 점검할까요?</b>
+      <div class="sugg">
+        <button class="sg" onclick="runHC(0,this)">제휴사 리스 프로모션 (2년째 운영)</button>
+        <button class="sg" onclick="runHC(1,this)">중고차 대출 위탁모집 운영</button>
+      </div>
+      <div class="inputrow" style="margin-top:10px">
+        <input id="hcIn" placeholder="직접 입력: 예) 렌터카 제휴 마케팅을 3년째 하고 있어요" onkeydown="if(event.key==='Enter')runHC(-1)">
+        <button class="send" onclick="runHC(-1)">↑</button>
+      </div>
+      <div class="hcprog" id="hcProg">
+        <div class="pbar"><i id="hcBar"></i></div>
+        <div class="hcstat" id="hcStat">규정 지식베이스 대조 중…</div>
+      </div>
+    </div>
+    <div class="hcres" id="hcRes">
+      <div class="card">
+        <div class="ct" id="hcTitle">진단 결과</div><div class="cs">컴플라이언스 점수</div>
+        <div class="donut">
+          <svg width="200" height="200" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="82" fill="none" stroke="#f2f4f6" stroke-width="20"/>
+            <circle id="hcArc" cx="100" cy="100" r="82" fill="none" stroke="#3182f6" stroke-width="20" stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="515"/>
+          </svg>
+          <div class="vl"><b id="hcScore">0</b><span>100점 만점</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="padding:16px">
+          <div class="ct">점검 항목</div><div class="cs" id="hcSub">—</div>
+          <div id="hcItems"></div>
+          <div class="actrow"><button class="abtn pri" onclick="openM('m-report')">📋 점검 보고서 초안 생성</button><button class="abtn" onclick="notifyBtn(this)">📨 관련부서 공유</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct">영역별 진단</div><div class="cs">방사형 · 100점 만점</div>
+        <svg id="spider" width="100%" viewBox="0 0 250 225"></svg>
+        <div class="note" id="hcRef"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RADAR ═══ -->
+  <div class="view" id="v-radar">
+    <div class="vhead"><h1>📡 규정·제재 레이더</h1><p>외부 동향(제재·법령·감독)을 상시 수집해, 영향받는 우리 회사 업무를 자동 탐지합니다.</p></div>
+    <div class="rgrid">
+      <div class="card">
+        <div class="radarbox">
+          <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+          <div class="cx"></div><div class="cy"></div><div class="sweep"></div>
+          <span class="blip al" style="left:76%; top:26%; animation-delay:.4s"></span>
+          <span class="blip wa" style="left:24%; top:38%; animation-delay:3.4s"></span>
+          <span class="blip" style="left:64%; top:74%; animation-delay:1.9s"></span>
+          <span class="blip" style="left:34%; top:68%; animation-delay:2.8s"></span>
+          <span class="blip wa" style="left:82%; top:56%; animation-delay:1.1s"></span>
+          <div class="rcenter"><b>247</b><span>감시 중 업무·의무</span></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px;">
+          <span>오늘 수집 <b style="color:var(--ink)">14건</b></span><span>영향 감지 <b style="color:var(--red)">3건</b></span><span>마지막 스캔 <b style="color:var(--ink)">방금 전</b></span>
+        </div>
+      </div>
+      <div class="feed">
+        <div class="fitem">
+          <div class="mt"><span class="pill sc">제재</span><span class="dt">2026.09.04 · 금융감독원 (가상 예시)</span></div>
+          <h4>A캐피탈, 대주주 신용공여 보고·공시 누락 과태료</h4>
+          <div class="ds">SPC 경유 간접거래를 대주주 신용공여로 인지하지 못해 이사회 결의·분기 공시 누락</div>
+          <div class="actrow"><button class="abtn pri" onclick="tgImp('i1',this)">⚡ AI 영향 분석</button></div>
+          <div class="impact" id="i1"><table>
+            <tr><td>영향 위험도</td><td><span class="risk-hi">■ 높음</span> — 당사 동일 유형 거래 진행 중</td></tr>
+            <tr><td>관련 규정</td><td>대주주와의거래지침 §7(간접거래 판단) · 이사회규정 §12</td></tr>
+            <tr><td>영향 업무</td><td><b>SPC 경유 NPL 매입금융 2건</b> — 간접 신용공여 해당 여부 재점검 필요</td></tr>
+            <tr><td>관련 부서</td><td>여신심사팀(주관) · 리스크관리팀 · 준법관리팀</td></tr>
+            <tr><td>권고 조치</td><td>① 거래구조 재검토 ② 해당 시 이사회 부의 ③ 분기 공시 일정 등록</td></tr>
+          </table>
+          <div class="actrow"><button class="abtn" onclick="notifyBtn(this)">📨 담당부서 알림 발송</button><button class="abtn" onclick="openM('m-check')">✅ 점검 체크리스트</button></div></div>
+        </div>
+        <div class="fitem">
+          <div class="mt"><span class="pill lw">법령</span><span class="dt">2026.09.02 · 입법예고 (가상 예시)</span></div>
+          <h4>개인정보보호법 시행령 개정안 — 국외이전 고지 강화</h4>
+          <div class="ds">제3자 제공 시 국외이전 여부 고지 항목 확대 · 2027.1. 시행 예정</div>
+          <div class="actrow"><button class="abtn pri" onclick="tgImp('i2',this)">⚡ AI 영향 분석</button></div>
+          <div class="impact" id="i2"><table>
+            <tr><td>영향 위험도</td><td><span class="risk-md">■ 중간</span> — 시행까지 준비 기간 있음</td></tr>
+            <tr><td>관련 규정</td><td>개인정보보호지침 §15 · 동의서 표준양식</td></tr>
+            <tr><td>영향 업무</td><td>제휴 마케팅 프로세스 3건 · 현행 동의서 양식 전체</td></tr>
+            <tr><td>권고 조치</td><td>동의서 양식 개정 T/F 및 지침 §15 개정 (2026.4Q 내)</td></tr>
+          </table>
+          <div class="actrow"><button class="abtn" onclick="notifyBtn(this)">📨 담당부서 알림 발송</button></div></div>
+        </div>
+        <div class="fitem">
+          <div class="mt"><span class="pill sp">감독동향</span><span class="dt">2026.09.01 · 금융감독원 (가상 예시)</span></div>
+          <h4>여전사 약관 운영실태 일제 점검 예고 (9월)</h4>
+          <div class="ds">약관 사후보고 이행 여부 및 부당조항 집중 점검 계획</div>
+          <div class="actrow"><button class="abtn pri" onclick="tgImp('i3',this)">⚡ AI 영향 분석</button></div>
+          <div class="impact" id="i3"><table>
+            <tr><td>영향 위험도</td><td><span class="risk-hi">■ 높음</span> — 사후보고 기한 D-3 건 존재</td></tr>
+            <tr><td>관련 규정</td><td>약관업무규정 §9(사후보고)</td></tr>
+            <tr><td>영향 업무</td><td>7월 개정 오토리스 약관 1건(기한 임박) · 상반기 개정 약관 4건</td></tr>
+            <tr><td>권고 조치</td><td>기한 임박 1건 즉시 보고 · 상반기 개정분 자체 점검</td></tr>
+          </table>
+          <div class="actrow"><button class="abtn" onclick="notifyBtn(this)">📨 담당부서 알림 발송</button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ DUE TRACKER ═══ -->
+  <div class="view" id="v-due">
+    <div class="vhead"><h1>⏰ 의무 기한 트래커</h1><p>보고·공시·등록 의무의 기한을 자동 추적합니다. 항목을 누르면 상세와 조치로 이어집니다.</p></div>
+    <div class="dgrid2">
+      <div class="card">
+        <div class="mon">2026년 9월 <span class="td">오늘 9.7</span></div>
+        <div class="calgrid" id="calgrid"></div>
+      </div>
+      <div>
+        <div class="due2" onclick="dueDetail(0)"><div class="tp"><span class="dd late">D+3</span><span class="nm">신용정보 집중기관 연체정보 등록</span><span class="who">여신관리</span></div>
+          <div class="gauge g-late"><i style="width:100%"></i></div><div class="nt">⛔ 기한 경과 — 즉시 처리 필요 · 신용정보법 §18</div></div>
+        <div class="due2" onclick="dueDetail(1)"><div class="tp"><span class="dd soon">D-3</span><span class="nm">오토리스 약관 개정 사후보고</span><span class="who">준법관리팀</span></div>
+          <div class="gauge g-soon"><i style="width:90%"></i></div><div class="nt">🔺 임박 — 금감원 보고 · 여전법 §54-3</div></div>
+        <div class="due2" onclick="dueDetail(2)"><div class="tp"><span class="dd warn">D-9</span><span class="nm">대주주 신용공여 분기 보고·공시</span><span class="who">리스크관리팀</span></div>
+          <div class="gauge g-warn"><i style="width:70%"></i></div><div class="nt">⚠️ 주의 — 내비게이터에서 자동 등록된 의무 · 여전법 §50</div></div>
+        <div class="due2" onclick="dueDetail(3)"><div class="tp"><span class="dd ok">D-21</span><span class="nm">개인정보 처리방침 정기 점검</span><span class="who">경영관리팀</span></div>
+          <div class="gauge g-ok"><i style="width:30%"></i></div><div class="nt">✅ 정상 — 개인정보보호법 §30</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ DASHBOARD ═══ -->
+  <div class="view" id="v-dash">
+    <div class="vhead"><h1>📊 임원 대시보드</h1><p>질의 로그·레이더·트래커·헬스체크가 자동 집계된 관제 화면입니다. 아래에서 직접 질문할 수도 있습니다.</p></div>
+    <div class="kpis">
+      <div class="card kpi"><div class="lb">기한 임박 의무 (D-7)</div><div class="v">3<small> 건</small></div><div class="f bad">지연 1건 포함</div></div>
+      <div class="card kpi"><div class="lb">미이행 점검항목</div><div class="v">12<small> 건</small></div><div class="f good">▼ 전월 대비 5건 감소</div></div>
+      <div class="card kpi"><div class="lb">규정 개정 미반영</div><div class="v">2<small> 건</small></div><div class="f dim">개보법 시행령 · 감독규정</div></div>
+      <div class="card kpi"><div class="lb">이번 달 질의</div><div class="v">47<small> 건</small></div>
+        <svg width="100" height="24" viewBox="0 0 100 24"><polyline points="0,19 16,15 33,16 50,11 66,12 83,7 100,4" fill="none" stroke="#3182f6" stroke-width="2.5" stroke-linecap="round"/><circle cx="100" cy="4" r="3" fill="#3182f6"/></svg></div>
+    </div>
+    <div class="dashgrid">
+      <div class="card"><div class="ct">월별 리스크 시그널 추이</div><div class="cs">영역형 · 최근 6개월 · 건</div><svg id="areaCh" width="100%" viewBox="0 0 430 170"></svg></div>
+      <div class="card"><div class="ct">리스크 유형 구성</div><div class="cs">도넛형 · 최근 90일 68건</div>
+        <div style="display:flex; align-items:center; gap:16px;">
+          <svg id="donutCh" width="140" height="140" viewBox="0 0 140 140"></svg>
+          <div id="donutLg" style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--sub); flex:1;"></div>
+        </div></div>
+      <div class="card"><div class="ct">부서 × 리스크 시그널 히트맵</div><div class="cs">최근 90일 · 질의 로그＋레이더＋트래커 자동 집계</div><table class="heat" id="heat"></table>
+        <div style="display:flex; gap:12px; margin-top:9px;"><span class="lgd">적음 <i style="background:var(--h1)"></i><i style="background:var(--h3)"></i><i style="background:var(--h5)"></i> 많음</span><span class="lgd">🔁 시그널의 47%는 질의 로그에서 자동 생성</span></div></div>
+      <div class="card"><div class="ct">임원별 책무 이행률</div><div class="cs">책무구조도 연동 · 2027.7. 시행 대비</div>
+        <div class="exe"><span class="nm">대표이사<span>내부통제 총괄 A-1~4</span></span><div class="bar"><i style="width:92%"></i></div><span class="pc">92%</span></div>
+        <div class="exe"><span class="nm">준법감시인<span>준법·내부통제 B-1~6</span></span><div class="bar"><i style="width:95%"></i></div><span class="pc">95%</span></div>
+        <div class="exe"><span class="nm">리스크관리책임자<span>위험관리 C-1~3</span></span><div class="bar"><i style="width:88%"></i></div><span class="pc">88%</span></div>
+        <div class="exe low"><span class="nm">여신총괄임원<span>여신·대주주거래 D-1~5</span></span><div class="bar"><i style="width:76%"></i></div><span class="pc">76% ⚠</span></div>
+      </div>
+    </div>
+    <div class="card askrow">
+      <div class="ct" style="margin-bottom:10px">💬 무엇이든 물어보세요</div>
+      <div class="asklog" id="asklog"></div>
+      <div class="sugg">
+        <button class="sg" onclick="askDash('진행 중인 특수관계인 거래와 보고 기한은?')">진행 중인 특수관계인 거래는?</button>
+        <button class="sg" onclick="askDash('이번 분기 가장 큰 컴플라이언스 리스크는?')">이번 분기 최대 리스크는?</button>
+        <button class="sg" onclick="openM('m-brief')">📄 경영위원회 브리핑 생성</button>
+      </div>
+      <div class="inputrow">
+        <input id="dashIn" placeholder="예: 여신총괄임원 이행률이 왜 떨어졌지?" onkeydown="if(event.key==='Enter')askDash()">
+        <button class="send" onclick="askDash()">↑</button>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+<div class="ovl" id="m-pumui" onclick="if(event.target===this)closeM('m-pumui')"><div class="mdl">
+  <span class="stamp">✨ AI 생성 초안 — 검토 후 사용</span>
+  <h3>품의서 초안 — 대주주 신용공여 이사회 부의</h3><div class="ms">사내 품의 양식 자동 적용 · 근거: 여전법 §50 · 대주주와의거래지침 §7</div>
+  <div class="doc"><b>품 의 서</b>
+
+제목: 대주주에 대한 신용공여(간접거래) 이사회 부의의 건
+
+1. 개요
+ - 당사 설립 SPC를 통해 제3자에게 NPL 매입자금을 대출하는 거래로서,
+   자금의 실질 귀속을 고려할 때 여신전문금융업법 제50조의 대주주
+   신용공여(간접거래)에 해당될 소지가 있어 이사회 부의가 필요합니다.
+2. 부의 필요성
+ - 사전 이사회 결의, 금감원 수시 보고·공시, 분기별 보고·공시 의무 발생
+ - 유사 거래 절차 누락 시 제재 사례: BNK캐피탈(2023.10.) 과태료 2.18억원
+   및 임직원 8명 문책
+3. 향후 일정(안)
+ - 이사회 부의: 20XX.XX.XX / 수시 보고·공시: 결의 후 지체 없이
+ - 분기 보고·공시: 매분기 종료 후 1개월 이내 → 기한 트래커 자동 등록
+
+붙임: 거래구조도 1부, 관련 규정 발췌 1부. 끝.</div>
+  <div class="row"><button class="abtn" onclick="closeM('m-pumui')">닫기</button><button class="abtn pri" onclick="closeM('m-pumui')">전자결재로 보내기 (데모)</button></div>
+</div></div>
+
+<div class="ovl" id="m-mail" onclick="if(event.target===this)closeM('m-mail')"><div class="mdl">
+  <span class="stamp">✨ AI 생성 초안 — 검토 후 사용</span>
+  <h3>업무협조 메일 초안</h3><div class="ms">수신: 이사회 사무국, 리스크관리팀 · 사내 메일 양식 적용</div>
+  <div class="doc">제목: [협조요청] 대주주 신용공여(간접거래) 검토 관련 이사회 부의 일정 협의
+
+안녕하십니까, 여신심사팀입니다.
+
+당사 SPC를 경유한 NPL 매입금융 거래 1건이 여전법 §50의 간접
+대주주 신용공여에 해당될 소지가 있어, 아래와 같이 협조를 요청드립니다.
+
+1. (이사회 사무국) 최근 이사회 일정 및 부의 안건 등재 절차 안내
+2. (리스크관리팀) 수시·분기 보고·공시 일정 및 필요 자료 협의
+
+관련 규정: 여전법 §50, 대주주와의거래지침 §7
+참고: 동일 유형 제재 사례 — BNK캐피탈(2023.10.) 과태료 2.18억원
+
+바쁘시겠지만 회신 부탁드립니다. 감사합니다.
+여신심사팀 드림</div>
+  <div class="row"><button class="abtn" onclick="closeM('m-mail')">닫기</button><button class="abtn pri" onclick="closeM('m-mail')">메일로 보내기 (데모)</button></div>
+</div></div>
+
+<div class="ovl" id="m-check" onclick="if(event.target===this)closeM('m-check')"><div class="mdl">
+  <span class="stamp">✨ AI 생성 — 제재사례 역산 체크리스트</span>
+  <h3>SPC 경유 거래 긴급 점검 체크리스트</h3><div class="ms">A캐피탈 제재(가상 예시) 지적사항을 당사 절차로 역매핑</div>
+  <div class="doc">□ 1. 거래상대·자금 실질귀속자에 대주주·특수관계인 포함 여부
+□ 2. SPC 경유 등 간접거래의 '대주주 신용공여' 해당 여부 법률 검토
+□ 3. 해당 시 — 사전 이사회 결의 완료 여부
+□ 4. 금융감독원 수시 보고·공시 이행 여부
+□ 5. 분기별 보고·공시 일정 기한 트래커 등록 여부
+□ 6. 담당 임원 책무(D-2 대주주거래 관리) 증빙 첨부 여부
+
+▶ 점검 결과는 임원 대시보드 '여신총괄임원 책무 이행 현황'에 자동 반영</div>
+  <div class="row"><button class="abtn" onclick="closeM('m-check')">닫기</button></div>
+</div></div>
+
+<div class="ovl" id="m-report" onclick="if(event.target===this)closeM('m-report')"><div class="mdl">
+  <span class="stamp">✨ AI 생성 초안 — 검토 후 사용</span>
+  <h3>기존 업무 점검 보고서 초안</h3><div class="ms" id="mrSub">—</div>
+  <div class="doc" id="mrDoc"></div>
+  <div class="row"><button class="abtn" onclick="closeM('m-report')">닫기</button><button class="abtn pri" onclick="closeM('m-report')">전자결재로 보내기 (데모)</button></div>
+</div></div>
+
+<div class="ovl" id="m-due" onclick="if(event.target===this)closeM('m-due')"><div class="mdl">
+  <h3 id="mdTitle">—</h3><div class="ms" id="mdSub">—</div>
+  <div class="doc" id="mdDoc"></div>
+  <div class="row"><button class="abtn" onclick="closeM('m-due')">닫기</button><button class="abtn pri" id="mdAct" onclick="closeM('m-due')">—</button></div>
+</div></div>
+
+<div class="ovl" id="m-brief" onclick="if(event.target===this)closeM('m-brief')"><div class="mdl">
+  <span class="stamp">✨ AI 생성 · 2026.9.7 기준 자동 집계</span>
+  <h3>경영위원회 컴플라이언스 브리핑</h3><div class="ms">외부 동향 + 사내 이행 현황 + 리스크 Top 3 + 의사결정 요청사항</div>
+  <div class="doc"><b>1. 외부 규제 동향 (최근 30일)</b>
+ · A캐피탈 대주주 신용공여 제재(가상 예시) → 당사 유사거래 2건 점검 착수
+ · 개보법 시행령 개정 예고 → 동의서 양식 개정 필요 (2026.4Q)
+ · 금감원 여전사 약관 일제점검 예고 (9월)
+
+<b>2. 사내 이행 현황</b>
+ · 기한 관리: 임박 3건 중 지연 1건(신용정보 등록) — 금일 처리 예정
+ · 책무 이행률: 전사 평균 89% (여신총괄임원 76% — 점검 필요)
+ · 미이행 점검항목 12건 (전월 17건 → 5건 감소)
+
+<b>3. 리스크 Top 3 (시그널 집계)</b>
+ ① 대주주·특수관계인 거래 (8건, ▲3) ② 약관 사후보고 (6건) ③ 개인정보 제3자 제공 (5건)
+
+<b>4. 의사결정 요청사항</b>
+ · SPC 경유 거래 2건 이사회 부의 여부 — 법률검토 결과 보고 (D-7)
+ · 동의서 양식 개정 T/F 구성 승인</div>
+  <div class="row"><button class="abtn" onclick="closeM('m-brief')">닫기</button><button class="abtn pri" onclick="closeM('m-brief')">PDF 내보내기 (데모)</button></div>
+</div></div>
+
+
+</div>
+<script>
+
+/* ═══ view switching ═══ */
+function go(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on', el.id==='v-'+v));
+  document.querySelectorAll('.mi,.mtabs button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  window.scrollTo({top:0});
+}
+function openM(id){document.getElementById(id).classList.add('open');}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ovl.open').forEach(o=>o.classList.remove('open'));});
+function notifyBtn(b){b.textContent='✓ 완료 (데모)'; b.disabled=true; b.style.opacity=.5;}
+function tgImp(id,btn){const el=document.getElementById(id); el.classList.toggle('open'); btn.textContent=el.classList.contains('open')?'접기':'⚡ AI 영향 분석';}
+function esc(s){return s.replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ═══ NAVIGATOR chat ═══ */
+const clog=document.getElementById('clog');
+function addU(t){const d=document.createElement('div'); d.className='m-u'; d.textContent=t; clog.appendChild(d); scrollLog();}
+function addA(html){const d=document.createElement('div'); d.className='m-a';
+  d.innerHTML='<div class="who"><span class="av">CT</span>컨트롤타워 AI</div>'+html; clog.appendChild(d); scrollLog(); return d;}
+function addTyping(){const t=document.createElement('div'); t.className='typing'; t.innerHTML='<i></i><i></i><i></i>'; clog.appendChild(t); scrollLog(); return t;}
+function scrollLog(){requestAnimationFrame(()=>{clog.scrollTop=clog.scrollHeight;});}
+function seq(parts, base){ // staged reveal
+  let t=addTyping(), delay=700;
+  setTimeout(()=>{t.remove(); const a=addA(parts[0]);
+    parts.slice(1).forEach((p,i)=>setTimeout(()=>{const dv=document.createElement('div'); dv.innerHTML=p; while(dv.firstChild)a.appendChild(dv.firstChild); scrollLog();},(i+1)*550));
+  },delay);
+}
+function stepper(steps){ // [{n,t,w,warn}]
+  return '<div class="acard"><div class="ttl">📍 절차 경로 (누락 위험 구간 표시)</div><div class="stepper">'+steps.map(s=>
+    '<div class="stp'+(s.warn?' warn':'')+'"><span class="nd">'+s.n+'</span><div><b>'+s.t+'</b>'+(s.warn?'<span class="warntag">⚠ 사고 다발</span>':'')+'<div class="w">'+s.w+'</div></div></div>').join('')+'</div></div>';
+}
+function sancHTML(id,head,body,detail){
+  return '<div class="sanc" onclick="this.classList.toggle(\'open\')">🚨 <b>'+head+'</b><br>'+body+'<div class="more">▾ 눌러서 상세 보기</div><div class="detail">'+detail+'</div></div>';
+}
+const NAV_SCEN={
+  spc:{
+    parts:[
+      '<div class="ablock">확인했어요. 이 거래는 <b>SPC를 경유하더라도 실질이 대주주 지원이면 \'간접 대주주 신용공여\'로 간주</b>될 수 있어요. 절차 경로를 계산했습니다.</div>',
+      stepper([{n:'!',t:'대주주 신용공여 해당 여부 판단',w:'여신심사팀 · 준법관리팀',warn:true},{n:'2',t:'사전 이사회 결의',w:'이사회 사무국'},{n:'3',t:'금감원 수시 보고·공시',w:'리스크관리팀'},{n:'4',t:'분기별 보고·공시',w:'리스크관리팀 · 기한 트래커 자동 등록'}]),
+      sancHTML('s1','실제 제재 사례 — BNK캐피탈 (2023.10)','동일 유형에서 이사회 결의·보고·공시 누락 → <b>과태료 2.18억원</b>, 임직원 8명 문책',
+        '<b>사실관계</b> 특수관계인이 운용하는 사모펀드 환매 지원 목적으로, 자사 설립 SPC를 통해 제3자에게 NPL 매입자금 약 48.4억원을 대출(간접 신용공여). 사전 이사회 결의, 수시 보고·공시, 6개 분기 분기별 보고·공시를 모두 미이행.<br><b>시사점</b> SPC 경유 거래도 실질이 대주주 지원이면 규제 대상 — 지금 단계에서 해당 여부 판단이 가장 중요합니다.'),
+      '<div class="acard"><div class="ttl">👥 담당자 바로 연결</div><div class="ppl"><span class="pp"><span class="av">👤</span>이사회 사무국 김○○ 과장 · 내선 1234</span><span class="pp"><span class="av">👤</span>리스크관리팀 박○○ 대리 · 내선 5678</span></div></div>',
+      '<div class="acard"><div class="ttl">🎯 더 정확한 안내를 위해 알려주세요</div>거래 구조가 어떻게 되나요?<div class="refine"><button class="rbtn" onclick="refineNav(this,\'spc_a\')">당사 SPC를 경유한 간접 지원</button><button class="rbtn" onclick="refineNav(this,\'spc_b\')">특수관계 법인에 직접 대출</button></div><div class="actrow"><button class="abtn pri" onclick="openM(\'m-pumui\')">📝 이사회 부의 품의 초안</button><button class="abtn" onclick="openM(\'m-mail\')">✉️ 협조 메일 초안</button></div><div class="src">근거: <b>여전법 §50 · 대주주와의거래지침 §7</b> · 이 업무는 임원 책무 <b>D-2(대주주거래 관리)</b>에 매핑됩니다</div></div>'
+    ]
+  },
+  privacy:{
+    parts:[
+      '<div class="ablock">확인했어요. 제휴 이벤트에서 고객 정보를 활용하는 경우, 핵심은 <b>\'제3자 제공\'과 \'위탁\'의 구분</b>이에요. 어느 쪽인지에 따라 필요한 절차가 달라집니다.</div>',
+      stepper([{n:'!',t:'제3자 제공 vs 위탁 구분 판단',w:'준법관리팀 · 개인정보보호책임자',warn:true},{n:'2',t:'동의 양식 설계·법무 검토',w:'제공 항목·보유 기간·국외이전 여부 명시'},{n:'3',t:'위수탁 계약 또는 제공 동의 취득',w:'경영관리팀'},{n:'4',t:'제공내역 대장 등록·공시 현행화',w:'분기 점검 대상'}]),
+      sancHTML('s2','실제 제재 사례 — 카카오페이 (2025.1)','동의 없는 개인정보 제3자 제공·국외이전 → <b>과징금 59.68억원</b> (2026.6. 법원 처분 적법 판결)',
+        '<b>사실관계</b> 2019.6.~2024.5. 이용자 약 4,045만명의 개인정보(24개 항목)를 동의 없이 제3자에 제공·국외이전. 위탁 문서 미작성, 수탁자 공시 의무도 약 5년간 미이행.<br><b>시사점</b> "경품 발송용 명단 전달" 정도로 여겨 동의 절차를 건너뛰는 것이 전형적 사고 경로입니다.'),
+      '<div class="acard"><div class="ttl">🎯 더 정확한 안내를 위해 알려주세요</div>제휴사가 고객 정보를 어떻게 쓰나요?<div class="refine"><button class="rbtn" onclick="refineNav(this,\'pv_a\')">경품 발송만 대행 (위탁)</button><button class="rbtn" onclick="refineNav(this,\'pv_b\')">제휴사가 자체 마케팅에 활용 (제3자 제공)</button></div><div class="actrow"><button class="abtn pri" onclick="notifyBtn(this)">📝 동의 양식 점검표 생성</button><button class="abtn" onclick="openM(\'m-mail\')">✉️ 협조 메일 초안</button></div><div class="src">근거: <b>개인정보보호법 §17·§26 · 신용정보법 §32 · 개인정보보호지침 §15</b></div></div>'
+    ]
+  },
+  terms:{
+    parts:[
+      '<div class="ablock">약관 개정이군요. 여신전문금융회사의 약관 제·개정은 <b>시행 후 금융감독원 사후보고</b> 대상이에요. 놓치기 쉬운 기한 의무가 핵심입니다.</div>',
+      stepper([{n:'1',t:'개정안 작성·법무 검토',w:'상품 담당 부서 · 준법관리팀'},{n:'2',t:'내부 심의·결재',w:'상품위원회'},{n:'!',t:'금감원 사후보고 (기한 준수)',w:'준법관리팀 · 여전법 §54-3',warn:true},{n:'4',t:'홈페이지 공시·고객 안내',w:'경영관리팀'}]),
+      '<div class="acard"><div class="ttl">📌 참고</div>약관은 상시 감독 대상입니다. 금감원이 여전사 약관을 집중 점검해 다수의 부당조항 시정을 요구한 사례가 있고, 현재 <b>9월 일제 점검 예고</b>가 레이더에 감지되어 있어요.<div class="actrow"><button class="abtn pri" onclick="notifyBtn(this)">📝 사후보고 공문 초안</button><button class="abtn" onclick="go(\'due\')">⏰ 기한 트래커에 등록</button></div><div class="src">근거: <b>여전법 §54-3 · 약관업무규정 §9</b></div></div>'
+    ]
+  },
+  fallback:{
+    parts:[
+      '<div class="ablock">말씀하신 업무를 지식베이스에서 검색했어요. 아래는 일반 절차 골격이에요 — 다만 <b>이 업무 유형의 세부 규정 근거는 아직 확인되지 않아 \'확인 필요\'</b>로 안내드립니다. 임의로 답을 만들지 않아요.</div>',
+      stepper([{n:'1',t:'관련 규정·내부통제 의무 확인',w:'준법관리팀 사전 협의'},{n:'2',t:'관계부서 협의·내부 결재',w:'위임전결규정 확인'},{n:'3',t:'대외 보고·공시 여부 점검',w:'해당 시 기한 트래커 등록'}]),
+      '<div class="acard"><div class="ttl">🙋 사람에게 연결</div>정확한 안내를 위해 준법관리팀 확인을 권장드려요.<div class="ppl"><span class="pp"><span class="av">👤</span>준법관리팀 천○○ 대리 · 내선 2400</span></div><div class="actrow"><button class="abtn pri" onclick="notifyBtn(this)">✉️ 준법관리팀에 문의 보내기</button></div><div class="src">정책: 근거 규정 미확인 시 생성 금지 · 인간 최종판단 원칙</div></div>'
+    ]
+  }
+};
+function routeNav(t){
+  if(/(특수관계|SPC|spc|펀드|대주주|신용공여|NPL)/i.test(t)) return 'spc';
+  if(/(제휴|이벤트|경품|고객 ?정보|개인정보|마케팅)/.test(t)) return 'privacy';
+  if(/(약관)/.test(t)) return 'terms';
+  return 'fallback';
+}
+function askNav(preset){
+  const inp=document.getElementById('navIn');
+  const t=(preset||inp.value).trim(); if(!t) return;
+  inp.value='';
+  addU(t);
+  seq(NAV_SCEN[routeNav(t)].parts);
+}
+const REFINE={
+  spc_a:'선택을 반영했어요. <b>SPC 경유 간접 지원</b>이면 — 직접 거래가 아니어도 <b>실질 기준으로 간접 신용공여에 해당</b>할 가능성이 높아요. 위 경로 그대로, 특히 <b>①단계 법률검토를 거래 개시 전</b>에 완료하세요. 이사회 부의 없이 자금이 먼저 나가면 BNK 사례와 동일한 구조가 됩니다.',
+  spc_b:'선택을 반영했어요. <b>특수관계 법인 직접 대출</b>이면 명백한 대주주 신용공여로 <b>한도 규제(자기자본의 일정 비율)</b>도 함께 확인해야 해요. 이사회 결의 → 수시 보고·공시 → 분기 보고·공시 경로는 동일하며, 한도 초과 여부는 리스크관리팀 검토가 필요합니다.',
+  pv_a:'선택을 반영했어요. <b>경품 발송만 대행</b>하면 \'위탁\'이에요. 제3자 제공 동의는 불필요하지만 ① 위수탁 계약서 작성 ② 수탁자 관리·감독 ③ <b>위탁 사실 공시(홈페이지)</b>가 필요합니다. 카카오페이 사례에서도 위탁 문서 미작성·공시 누락이 함께 지적됐어요.',
+  pv_b:'선택을 반영했어요. <b>제휴사가 자체 마케팅에 활용</b>하면 \'제3자 제공\'이에요. 반드시 ① 별도 동의(제공받는 자·항목·기간 명시) ② 국외이전 여부 확인·고지 ③ 제공내역 대장 등록이 필요합니다. <b>동의 없이 제공하면 카카오페이와 동일한 위반 구조</b>가 됩니다.'
+};
+function refineNav(btn,key){
+  [...btn.parentElement.children].forEach(b=>b.disabled=true);
+  btn.style.background='var(--blue)'; btn.style.color='#fff';
+  addU(btn.textContent);
+  let t=addTyping();
+  setTimeout(()=>{t.remove(); addA('<div class="ablock">'+REFINE[key]+'</div>');},650);
+}
+
+/* ═══ HEALTH CHECK ═══ */
+const HC=[
+  {title:'제휴사 리스 프로모션 (2년차)', score:82,
+   items:[['🗂 제3자 제공 동의 유효기간','at','⚠ 확인 필요'],['📄 위수탁 계약·수탁자 공시 현행화','at','⚠ 갱신 지연'],['📢 광고 심의 재승인','ok','✓ 양호'],['🗓 이벤트 개인정보 파기 주기','ok','✓ 양호'],['🧾 제공내역 대장 기록','ok','✓ 양호']],
+   axes:['동의 관리','위수탁','광고 심의','기한 관리','증빙 기록'], vals:[62,68,90,74,88],
+   ref:'참고: 카카오페이 과징금 59.68억원(2025.1)도 \'동의\' 영역의 공백에서 시작됐습니다',
+   report:'1. 점검 대상: 제휴사 리스 프로모션 (2024.9.~ 운영)\n2. 종합 점수: 82/100\n3. 주요 발견사항\n - 2024년 수집 제3자 제공 동의분 유효기간 만료 도래 → 재동의 필요\n - 제휴사 변경분 위수탁 계약·공시 미갱신 1건\n4. 권고 조치\n - 재동의 캠페인 실시(10월 내) / 위수탁 공시 현행화(즉시)\n5. 근거: 개인정보보호법 §17·§26, 개인정보보호지침 §15'},
+  {title:'중고차 대출 위탁모집 운영', score:74,
+   items:[['🪪 모집인 등록·자격 유효성','ok','✓ 양호'],['📋 수수료 체계 내부통제 점검','at','⚠ 확인 필요'],['📢 광고물 사전 심의 이력','at','⚠ 일부 누락'],['🧾 불완전판매 점검 기록','ok','✓ 양호'],['📄 위탁계약 갱신 관리','ok','✓ 양호']],
+   axes:['모집인 관리','수수료','광고 심의','판매 점검','계약 관리'], vals:[88,58,64,86,82],
+   ref:'참고: 여전업권 모집질서 위반은 금감원 반복 지적 사항입니다',
+   report:'1. 점검 대상: 중고차 대출 위탁모집 운영\n2. 종합 점수: 74/100\n3. 주요 발견사항\n - 일부 광고물 사전 심의 이력 누락 / 수수료 체계 점검 주기 미준수\n4. 권고 조치\n - 광고 심의 대장 소급 정비 / 수수료 점검 분기 정례화\n5. 근거: 여전법 §14-2, 모집질서 관련 감독규정'}
+];
+function runHC(idx, btn){
+  const inp=document.getElementById('hcIn');
+  let d;
+  if(idx>=0){ d=HC[idx]; } else { const t=inp.value.trim(); if(!t) return; d=/(모집|중고차|위탁)/.test(t)?HC[1]:HC[0]; d={...d, title:t.length>26?t.slice(0,26)+'…':t}; inp.value=''; }
+  document.getElementById('hcRes').classList.remove('on');
+  const prog=document.getElementById('hcProg'), bar=document.getElementById('hcBar'), st=document.getElementById('hcStat');
+  prog.classList.add('on'); bar.style.width='0%';
+  const msgs=['사내 규정 지식베이스 대조 중…','외부 제재·감독 동향 확인 중…','점검 항목 생성 중…','진단 결과 정리 중…'];
+  msgs.forEach((m,i)=>setTimeout(()=>{st.textContent=m; bar.style.width=((i+1)/msgs.length*100)+'%';}, i*520));
+  setTimeout(()=>{ prog.classList.remove('on'); showHC(d); }, msgs.length*520+250);
+}
+function showHC(d){
+  const res=document.getElementById('hcRes'); res.classList.add('on');
+  document.getElementById('hcTitle').textContent='진단 결과';
+  document.getElementById('hcSub').textContent=d.title;
+  document.getElementById('hcItems').innerHTML=d.items.map(([t,c,s])=>'<div class="hcitem">'+t+'<span class="st '+c+'">'+s+'</span></div>').join('');
+  document.getElementById('hcRef').textContent=d.ref;
+  document.getElementById('mrSub').textContent=d.title+' · 자동 생성';
+  document.getElementById('mrDoc').textContent=d.report;
+  // donut
+  const arc=document.getElementById('hcArc'), C=515;
+  arc.style.transition='none'; arc.style.strokeDashoffset=C;
+  requestAnimationFrame(()=>{ arc.style.transition='stroke-dashoffset 1.2s cubic-bezier(.2,.7,.3,1)'; arc.style.strokeDashoffset=C*(1-d.score/100); });
+  const el=document.getElementById('hcScore'); let t0=null;
+  const tick=ts=>{ if(!t0)t0=ts; const p=Math.min((ts-t0)/1100,1); el.textContent=Math.round(d.score*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  // spider
+  const svg=document.getElementById('spider'); const cx=125, cy=112, R=78;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5; return [cx+r*Math.cos(a), cy+r*Math.sin(a)];};
+  let s='';
+  for(let k=1;k<=4;k++){const r=R*k/4; s+='<polygon points="'+[0,1,2,3,4].map(i=>pt(i,r).join(',')).join(' ')+'" fill="none" stroke="#eceff2"/>';}
+  [0,1,2,3,4].forEach(i=>{const [x,y]=pt(i,R); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="#eceff2"/>';
+    const [lx,ly]=pt(i,R+19); s+='<text x="'+lx+'" y="'+(ly+4)+'" font-size="10" font-weight="700" fill="#8b95a1" text-anchor="middle">'+d.axes[i]+'</text>';});
+  s+='<polygon points="'+d.vals.map((v,i)=>pt(i,R*v/100).join(',')).join(' ')+'" fill="rgba(49,130,246,.18)" stroke="#3182f6" stroke-width="2.5" stroke-linejoin="round"/>';
+  d.vals.forEach((v,i)=>{const [x,y]=pt(i,R*v/100); s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#3182f6" stroke="#fff" stroke-width="2"/>';
+    if(v<70){const [tx,ty]=pt(i,R*v/100-15); s+='<text x="'+tx+'" y="'+(ty+4)+'" font-size="10" font-weight="800" fill="#f04452" text-anchor="middle">'+v+'</text>';}});
+  svg.innerHTML=s;
+  res.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ═══ DUE TRACKER ═══ */
+(function(){
+  const g=document.getElementById('calgrid');
+  const dws=['일','월','화','수','목','금','토'];
+  let html=dws.map(d=>'<div class="dw">'+d+'</div>').join('');
+  const marks={4:['d-late','등록 지연',0],10:['d-soon','약관 보고',1],16:['d-warn','분기 공시',2],28:['d-ok','정기 점검',3]};
+  for(let i=0;i<2;i++) html+='<div class="day dim"></div>';
+  for(let d=1;d<=30;d++){
+    if(d===7) html+='<div class="day today">'+d+'<span class="tg">오늘</span></div>';
+    else if(marks[d]) html+='<div class="day mark '+marks[d][0]+'" onclick="dueDetail('+marks[d][2]+')">'+d+'<span class="tg">'+marks[d][1]+'</span></div>';
+    else html+='<div class="day">'+d+'</div>';
+  }
+  g.innerHTML=html;
+})();
+const DUES=[
+  {t:'신용정보 집중기관 연체정보 등록', s:'D+3 지연 · 여신관리 · 신용정보법 §18', act:'지금 처리 절차 보기 (데모)',
+   doc:'상태: ⛔ 기한 경과 (기한 9.4 / 오늘 9.7)\n대상: 연체 발생 여신 1건\n\n지연 리스크\n - 신용정보법 §18 등록 기한 위반 시 제재 대상\n - 지연 사실은 임원 대시보드·준법관리팀에 자동 보고됨\n\nAI 권고\n ① 금일 중 등록 처리 ② 지연 사유서 작성(초안 생성 가능)\n ③ 재발 방지: 등록 담당자 이중화 알림 설정'},
+  {t:'오토리스 약관 개정 사후보고', s:'D-3 · 준법관리팀 · 여전법 §54-3', act:'보고 공문 초안 생성 (데모)',
+   doc:'상태: 🔺 임박 (기한 9.10 / 오늘 9.7)\n대상: 7월 개정 오토리스 약관 1건\n\n참고\n - 레이더 감지: 금감원 9월 여전사 약관 일제점검 예고 → 우선 처리 권고\n\nAI 권고\n ① 보고 공문 초안 생성(즉시) ② 첨부: 개정 전후 대비표\n ③ 완료 시 상반기 개정 약관 4건 자체 점검 착수'},
+  {t:'대주주 신용공여 분기 보고·공시', s:'D-9 · 리스크관리팀 · 여전법 §50', act:'보고 일정 확정 (데모)',
+   doc:'상태: ⚠️ 주의 (기한 9.16 / 오늘 9.7)\n출처: 내비게이터 질의(SPC 자금지원 거래)에서 자동 등록된 의무\n\n연결 정보\n - 담당 임원 책무: D-2 대주주거래 관리 → 이행 시 증빙 자동 첨부\n - BNK캐피탈 제재는 이 의무의 6개 분기 연속 누락이었음\n\nAI 권고\n ① 공시 자료 초안 생성 ② 이사회 보고 안건 등재 확인'},
+  {t:'개인정보 처리방침 정기 점검', s:'D-21 · 경영관리팀 · 개인정보보호법 §30', act:'점검 체크리스트 (데모)',
+   doc:'상태: ✅ 정상 (기한 9.28 / 오늘 9.7)\n\nAI 권고\n ① 개보법 시행령 개정 예고(레이더 감지) 반영 여부를 이번 점검에 포함\n ② 국외이전 고지 항목 신설 대비 문구 사전 검토'}
+];
+function dueDetail(i){
+  const d=DUES[i];
+  document.getElementById('mdTitle').textContent='⏰ '+d.t;
+  document.getElementById('mdSub').textContent=d.s;
+  document.getElementById('mdDoc').textContent=d.doc;
+  document.getElementById('mdAct').textContent=d.act;
+  openM('m-due');
+}
+
+/* ═══ DASHBOARD ═══ */
+(function(){ // area
+  const svg=document.getElementById('areaCh'); const W=430,H=170,P=32;
+  const data=[8,11,9,14,13,17], labels=['3월','4월','5월','6월','7월','8월'], max=20;
+  const x=i=>P+i*(W-P-12)/(data.length-1), y=v=>H-24-(v/max)*(H-48);
+  let s='';
+  [0,5,10,15,20].forEach(gv=>{s+='<line x1="'+P+'" y1="'+y(gv)+'" x2="'+(W-12)+'" y2="'+y(gv)+'" stroke="#f0f2f4"/>';
+    s+='<text x="'+(P-7)+'" y="'+(y(gv)+3.5)+'" font-size="9.5" fill="#8b95a1" text-anchor="end">'+gv+'</text>';});
+  const pts=data.map((v,i)=>x(i)+','+y(v)).join(' ');
+  s+='<polygon points="'+P+','+y(0)+' '+pts+' '+x(5)+','+y(0)+'" fill="rgba(49,130,246,.13)"/>';
+  s+='<polyline points="'+pts+'" fill="none" stroke="#3182f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  data.forEach((v,i)=>{s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3.5" fill="#3182f6" stroke="#fff" stroke-width="2"/>';
+    s+='<text x="'+x(i)+'" y="'+(H-7)+'" font-size="10" fill="#8b95a1" text-anchor="middle">'+labels[i]+'</text>';});
+  s+='<text x="'+x(5)+'" y="'+(y(17)-9)+'" font-size="10.5" font-weight="800" fill="#1b64da" text-anchor="middle">17건</text>';
+  svg.innerHTML=s;
+})();
+(function(){ // donut
+  const svg=document.getElementById('donutCh'), lg=document.getElementById('donutLg');
+  const items=[['대주주·특수관계인',17,'#3182f6'],['개인정보',15,'#fe9800'],['약관·공시',15,'#12b5a5'],['신용정보',11,'#f7c60a'],['담보·계약',10,'#e576a8']];
+  const tot=items.reduce((a,b)=>a+b[1],0), C=2*Math.PI*52;
+  let off=0, s='';
+  items.forEach(([n,v,c])=>{const len=v/tot*C;
+    s+='<circle cx="70" cy="70" r="52" fill="none" stroke="'+c+'" stroke-width="22" stroke-dasharray="'+(len-2.5)+' '+(C-len+2.5)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>';
+    off+=len;
+    lg.innerHTML+='<span style="display:flex;align-items:center;gap:6px"><i style="width:9px;height:9px;border-radius:3px;background:'+c+';flex:none"></i>'+n+'<b style="margin-left:auto">'+v+'건</b></span>';});
+  s+='<text x="70" y="67" font-size="18" font-weight="800" fill="#191f28" text-anchor="middle">'+tot+'</text><text x="70" y="83" font-size="9.5" fill="#8b95a1" text-anchor="middle">시그널</text>';
+  svg.innerHTML=s;
+})();
+(function(){ // heatmap (light: 값↑=진하게)
+  const seq=['var(--h1)','var(--h2)','var(--h3)','var(--h4)','var(--h5)','var(--h6)'];
+  const cols=['대주주','개인정보','약관','신용정보','담보'];
+  const rows=[['여신심사',[8,1,2,3,4]],['플랫폼금융',[3,4,2,2,1]],['경영관리',[0,5,1,0,0]],['리테일영업',[1,3,4,2,2]],['준법·리스크',[5,2,6,3,1]]];
+  let h='<tr><th class="rh"></th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+  rows.forEach(([n,vs])=>{h+='<tr><th class="rh">'+n+'</th>'+vs.map((v,i)=>{
+    const idx=Math.min(5, Math.floor(v/8*5+(v>0?0.51:0)));
+    const bg=v===0?'#f7f8f9':seq[idx]; const fg=idx>=3&&v>0?'#fff':'#334';
+    return '<td style="background:'+bg+';color:'+fg+'" title="'+n+' × '+cols[i]+' : '+v+'건">'+v+'</td>';}).join('')+'</tr>';});
+  document.getElementById('heat').innerHTML=h;
+})();
+const DASH_QA=[
+  {re:/(특수관계|대주주|거래.*기한|보고 기한)/, a:'현재 <b>특수관계인 관련 진행 거래는 2건</b>입니다.<br><br>① SPC 경유 NPL 매입금융 (48억) — 간접 신용공여 해당 여부 <b>법률검토 중</b> · 이사회 부의 판단 <b style="color:var(--red)">D-7</b><br>② 특수관계 법인 리스 계약 (12억) — 이사회 결의 완료 · <b>분기 공시 D-9</b><br><br>두 건 모두 기한 트래커 등록·임원 책무(D-2) 매핑 완료 상태입니다.'},
+  {re:/(리스크|위험).*(크|큰|최대)|분기/, a:'시그널 집계 기준 이번 분기 최대 리스크는 <b>대주주·특수관계인 거래</b>입니다 (시그널 8건, 전분기 ▲3).<br><br>· 원인: SPC 경유 거래 증가 + 동일 유형 외부 제재 발생(레이더 감지)<br>· 현황: 여신총괄임원 책무 이행률 76%로 하락<br>· 권고: 진행 2건 법률검토 완료 전 유사 신규거래는 준법 사전협의 필수화'},
+  {re:/(여신총괄|이행률|76)/, a:'<b>여신총괄임원 이행률 하락(76%)의 원인</b>은 두 가지입니다.<br><br>① 대주주 신용공여 분기 공시(D-9) 미완료<br>② 관련 점검항목 4건 미이행 (SPC 거래 재점검 신규 발생분)<br><br>해당 항목 완료 시 이행률은 91%로 회복 예상이며, 각 항목의 증빙 문서가 연결되어 있습니다.'},
+];
+function askDash(preset){
+  const inp=document.getElementById('dashIn');
+  const t=(preset||inp.value).trim(); if(!t) return; inp.value='';
+  const log=document.getElementById('asklog');
+  const u=document.createElement('div'); u.className='m-u'; u.textContent=t; log.appendChild(u);
+  const ty=document.createElement('div'); ty.className='typing'; ty.innerHTML='<i></i><i></i><i></i>'; log.appendChild(ty);
+  const hit=DASH_QA.find(q=>q.re.test(t));
+  setTimeout(()=>{ ty.remove();
+    const a=document.createElement('div'); a.className='m-a';
+    a.innerHTML='<div class="who"><span class="av">CT</span>컨트롤타워 AI</div><div class="ablock">'+(hit?hit.a:'해당 질문의 집계 데이터가 아직 연결되지 않았어요. <b>근거 데이터가 없는 답은 생성하지 않습니다.</b> 준법관리팀(내선 2400)으로 연결해 드릴까요?')+'</div>';
+    log.appendChild(a); a.scrollIntoView({behavior:'smooth', block:'nearest'});
+  },700);
+}
+
+/* ═══ intro ↔ app 전환 ═══ */
+function enterApp(v){ document.body.classList.add('inapp'); go(v||'nav'); window.scrollTo(0,0); }
+function exitApp(){ document.body.classList.remove('inapp'); window.scrollTo(0,0); }
+/* ═══ intro scripts ═══ */
+
+/* ── reveal ── */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('show'); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ── nav progress ── */
+addEventListener('scroll',()=>{ const h=document.documentElement;
+  document.getElementById('navprog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'; },{passive:true});
+
+/* ── route scroll sync ── */
+const steps=[...document.querySelectorAll('.stepcard')];
+const rsteps=[...document.querySelectorAll('.rstep')];
+const rprog=document.getElementById('rprog'), eta=document.getElementById('etaTxt');
+const stepIO=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    const i=+e.target.dataset.step;
+    rsteps.forEach((r,j)=>{ r.classList.toggle('act', j===i); r.classList.toggle('done', j<i); });
+    const last=rsteps[i]; if(last){ rprog.style.height=(last.offsetTop+14-rsteps[0].offsetTop)+'px'; }
+    eta.textContent = i>=4 ? '도착 🏁' : (4-i)+'개';
+  }});
+},{rootMargin:'-40% 0px -50% 0px'});
+steps.forEach(s=>stepIO.observe(s));
+
+/* ── calendar ── */
+(function(){
+  const g=document.getElementById('i_calgrid');
+  const dws=['일','월','화','수','목','금','토'];
+  let html=dws.map(d=>'<div class="dw">'+d+'</div>').join('');
+  const marks={4:['d-late','등록 지연'],10:['d-soon','약관 보고'],16:['d-warn','분기 공시'],28:['d-ok','정기 점검']};
+  for(let i=0;i<2;i++) html+='<div class="day dim"></div>';           // 9/1(화) 시작
+  for(let d=1;d<=30;d++){
+    if(d===7) html+='<div class="day today">'+d+'<span class="tag">오늘</span></div>';
+    else if(marks[d]) html+='<div class="day '+marks[d][0]+'">'+d+'<span class="tag">'+marks[d][1]+'</span></div>';
+    else html+='<div class="day">'+d+'</div>';
+  }
+  g.innerHTML=html;
+})();
+
+/* ── gauges & bars fill on view ── */
+const fillIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){
+  e.target.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w); fillIO.unobserve(e.target);} }),{threshold:.3});
+document.querySelectorAll('.duelist,.dcard').forEach(el=>fillIO.observe(el));
+
+/* ── health donut & score ── */
+const hcIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){
+  const arc=document.getElementById('i_hcArc'); const score=82, C=603;
+  arc.style.transition='stroke-dashoffset 1.4s cubic-bezier(.2,.7,.3,1)';
+  requestAnimationFrame(()=>arc.style.strokeDashoffset=C*(1-score/100));
+  let t0=null; const el=document.getElementById('i_hcScore');
+  const tick=ts=>{ if(!t0)t0=ts; const p=Math.min((ts-t0)/1300,1); el.textContent=Math.round(score*(0.5-Math.cos(Math.PI*p)/2)*2/ (p===1?2:2)*2)|0; el.textContent=Math.round(score*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); hcIO.disconnect(); } }),{threshold:.4});
+hcIO.observe(document.querySelector('.donut'));
+
+/* ── spider(radar) chart ── */
+(function(){
+  const svg=document.getElementById('i_spider'); const cx=130, cy=118, R=86;
+  const axes=['동의 관리','위수탁','광고 심의','기한 관리','증빙 기록'], vals=[62,68,90,74,88];
+  const pt=(i,r)=>{ const a=-Math.PI/2+i*2*Math.PI/5; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; };
+  let s='';
+  for(let k=1;k<=4;k++){ const r=R*k/4; s+='<polygon points="'+[0,1,2,3,4].map(i=>pt(i,r).join(',')).join(' ')+'" fill="none" stroke="#eceff2"/>'; }
+  [0,1,2,3,4].forEach(i=>{ const [x,y]=pt(i,R); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="#eceff2"/>';
+    const [lx,ly]=pt(i,R+20); s+='<text x="'+lx+'" y="'+(ly+4)+'" font-size="10.5" font-weight="700" fill="#8b95a1" text-anchor="middle">'+axes[i]+'</text>'; });
+  s+='<polygon points="'+vals.map((v,i)=>pt(i,R*v/100).join(',')).join(' ')+'" fill="rgba(49,130,246,.18)" stroke="#3182f6" stroke-width="2.5" stroke-linejoin="round"/>';
+  vals.forEach((v,i)=>{ const [x,y]=pt(i,R*v/100); s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#3182f6" stroke="#fff" stroke-width="2"/>';
+    if(v<70){ const [tx,ty]=pt(i,R*v/100-16); s+='<text x="'+tx+'" y="'+(ty+4)+'" font-size="10" font-weight="800" fill="#f04452" text-anchor="middle">'+v+'</text>'; } });
+  svg.innerHTML=s;
+})();
+
+/* ── KPI count-up ── */
+const cntIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){
+  e.target.querySelectorAll('.cnt').forEach(el=>{ const to=+el.dataset.to; let t0=null;
+    const tick=ts=>{ if(!t0)t0=ts; const p=Math.min((ts-t0)/1100,1); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); }); cntIO.unobserve(e.target);} }),{threshold:.3});
+cntIO.observe(document.querySelector('.kpis'));
+
+/* ── area chart ── */
+(function(){
+  const svg=document.getElementById('i_areaCh'); const W=440,H=190,P=34;
+  const data=[8,11,9,14,13,17], labels=['3월','4월','5월','6월','7월','8월'], max=20;
+  const x=i=>P+i*(W-P-14)/(data.length-1), y=v=>H-26-(v/max)*(H-52);
+  let s='';
+  [0,5,10,15,20].forEach(gv=>{ s+='<line x1="'+P+'" y1="'+y(gv)+'" x2="'+(W-14)+'" y2="'+y(gv)+'" stroke="#2c2c35"/>';
+    s+='<text x="'+(P-8)+'" y="'+(y(gv)+4)+'" font-size="10" fill="#7d838d" text-anchor="end">'+gv+'</text>'; });
+  const pts=data.map((v,i)=>x(i)+','+y(v)).join(' ');
+  s+='<polygon points="'+P+','+y(0)+' '+pts+' '+x(5)+','+y(0)+'" fill="rgba(49,130,246,.16)"/>';
+  s+='<polyline points="'+pts+'" fill="none" stroke="#3182f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  data.forEach((v,i)=>{ s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="#3182f6" stroke="#212129" stroke-width="2"/>';
+    s+='<text x="'+x(i)+'" y="'+(H-8)+'" font-size="10.5" fill="#7d838d" text-anchor="middle">'+labels[i]+'</text>'; });
+  s+='<text x="'+x(5)+'" y="'+(y(17)-10)+'" font-size="11" font-weight="800" fill="#77aefc" text-anchor="middle">17건</text>';
+  svg.innerHTML=s;
+})();
+
+/* ── donut chart ── */
+(function(){
+  const svg=document.getElementById('i_donutCh'), lg=document.getElementById('i_donutLg');
+  const items=[['대주주·특수관계인',17,'var(--s1)'],['개인정보',15,'var(--s2)'],['약관·공시',15,'var(--s3)'],['신용정보',11,'var(--s4)'],['담보·계약',10,'var(--s5)']];
+  const tot=items.reduce((a,b)=>a+b[1],0), C=2*Math.PI*56;
+  let off=0, s='';
+  items.forEach(([n,v,c])=>{ const len=v/tot*C;
+    s+='<circle cx="75" cy="75" r="56" fill="none" stroke="'+c+'" stroke-width="24" stroke-dasharray="'+(len-2.5)+' '+(C-len+2.5)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 75 75)"/>';
+    off+=len;
+    lg.innerHTML+='<span style="display:flex;align-items:center;gap:7px"><i style="width:10px;height:10px;border-radius:3px;background:'+c+'"></i>'+n+' <b style="margin-left:auto">'+v+'건</b></span>';
+  });
+  s+='<text x="75" y="71" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">'+tot+'</text><text x="75" y="88" font-size="10" fill="#7d838d" text-anchor="middle">시그널</text>';
+  svg.innerHTML=s;
+})();
+
+/* ── heatmap ── */
+(function(){
+  const seq=['#27436b','#1e58a8','#1b64da','#3182f6','#6ea6f9','#a9cbfb']; // 다크 서피스: 값↑ = 밝기↑
+  const cols=['대주주','개인정보','약관','신용정보','담보'];
+  const rows=[['여신심사',[8,1,2,3,4]],['플랫폼금융',[3,4,2,2,1]],['경영관리',[0,5,1,0,0]],['리테일영업',[1,3,4,2,2]],['준법·리스크',[5,2,6,3,1]]];
+  let h='<tr><th class="rh"></th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+  rows.forEach(([n,vs])=>{ h+='<tr><th class="rh">'+n+'</th>'+vs.map((v,i)=>{
+    const idx=Math.min(5, Math.floor(v/8*5+(v>0?0.51:0)));
+    const bg=v===0?'#2c2c35':seq[idx]; const fg=idx>=4?'#122c52':'#fff';
+    return '<td style="background:'+bg+';color:'+fg+'" title="'+n+' × '+cols[i]+' : '+v+'건">'+v+'</td>'; }).join('')+'</tr>'; });
+  document.getElementById('heat2').innerHTML=h;
+})();
+
+/* ── modal ── */
+
+</script>
+</body>
+</html>
